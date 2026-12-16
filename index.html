@@ -271,7 +271,7 @@
     .date-section { padding-top: 78px; padding-bottom: 84px; background: #f6f3ed; }
 
     .date-heading { margin: 0; font-family: var(--serif); font-size: 32px; font-weight: 400; }
-    .date-subheading { margin: 7px 0 29px; color: #736d64; font-size: 14px; }
+    .date-subheading { margin: 7px 0 29px; color: #736d64; font-size: 20px; }
 
     .calendar {
       max-width: 335px;
@@ -338,11 +338,16 @@
       background: #e8e5dd;
     }
 
+    .map-preview a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
     .map-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 18%;
     }
 
     .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -360,7 +365,19 @@
 
     .transport li { padding: 17px 5px; border-bottom: 1px solid var(--line); }
     .transport strong { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 500; }
-    .transport span { display: block; color: #777168; font-size: 12px; line-height: 1.8; white-space: pre-line; }
+    .transport > li > span { display: block; color: #777168; font-size: 12px; line-height: 1.8; white-space: pre-line; }
+    .route-list { display: grid; gap: 4px; }
+    .route-line { display: flex; align-items: flex-start; gap: 8px; color: #777168; font-size: 12px; line-height: 1.75; }
+    .route-line > span:last-child { white-space: normal; }
+    .route-dot { flex: 0 0 8px; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; }
+    .route-dot--suin { background: #f0b52c; }
+    .route-dot--line-nine { background: #ca9b27; }
+    .route-dot--regional { background: #5b83a6; }
+    .route-dot--branch { background: #48a36a; }
+    .route-dot--trunk { background: #3478c8; }
+    .bus-stops { display: grid; gap: 10px; }
+    .bus-stop { display: grid; gap: 3px; }
+    .bus-stop-name { margin: 0; color: #7a7268; font-size: 12px; line-height: 1.6; }
 
     .info-card {
       margin-top: 25px;
@@ -422,6 +439,7 @@
       color: #615a51;
       font-size: 22px;
     }
+    .icon-button img { width: 20px; height: 20px; }
 
     .account-section { background: #f6f3ed; }
 
@@ -502,7 +520,7 @@
     .banner-copy { padding: 40px 25px; }
     .banner-copy p { margin: 4px 0; font-family: var(--serif); font-size: 36px; line-height: 1.2; }
     .banner-date { margin-top: 22px !important; font-size: 13px !important; letter-spacing: .17em; }
-    .banner-time { margin-top: 4px !important; font-family: var(--sans) !important; font-size: 12px !important; letter-spacing: .11em; }
+    .banner-time { margin-top: 4px !important; font-family: var(--sans) !important; font-size: 15px !important; letter-spacing: .05em; }
 
     .closing {
       position: relative;
@@ -623,6 +641,7 @@
     }
     .lightbox-prev { left: 12px; }
     .lightbox-next { right: 12px; }
+    .lightbox-nav img { width: 20px; height: 20px; filter: invert(1); }
     .lightbox-count { margin: 0; padding: 10px; color: #ddd6cc; font-size: 12px; text-align: center; }
     .toast {
       position: fixed;
@@ -704,19 +723,17 @@
       <h2 class="section-title">오시는 길</h2>
       <p class="location-address"><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span><span data-value="telephone">전화번호를 입력해 주세요</span></p>
       <figure class="map-preview">
-        <img src="assets/arve.jpg" alt="아르베 웨딩홀 약도 미리보기">
+        <a href="https://map.kakao.com/link/map/191889847" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 아르베웨딩 위치 보기">
+          <img src="https://staticmap.kakao.com/staticmap/og?type=place&amp;srs=wgs84&amp;size=400x200&amp;service=placeweb&amp;m=127.03926020502057%2C37.50866363958842" alt="카카오맵에 표시된 아르베웨딩 위치" loading="lazy">
+        </a>
       </figure>
       <div class="button-row" aria-label="지도 앱에서 열기">
-        <a class="outline-button" href="https://map.naver.com/p/entry/place/1681062430" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+        <button class="outline-button" type="button" data-map="kakao">지도 앱에서 열기</button>
         <button class="outline-button" type="button" id="show-map-image">약도 이미지 보기</button>
       </div>
-      <div class="button-row" style="margin-top:8px" aria-label="다른 지도 앱에서 열기">
-        <button class="outline-button" type="button" data-map="kakao">카카오맵</button>
-        <button class="outline-button" type="button" data-map="google">구글지도</button>
-      </div>
       <ul class="transport">
-        <li><strong>지하철</strong><span data-value="subway">가까운 역과 출구 정보를 입력해 주세요</span></li>
-        <li><strong>버스</strong><span data-value="bus">버스 정보를 입력해 주세요</span></li>
+        <li><strong>지하철</strong><div class="route-list" id="subway-routes" aria-label="지하철 노선"></div></li>
+        <li><strong>버스</strong><div class="bus-stops" id="bus-routes" aria-label="버스 정류장별 노선"></div></li>
         <li><strong>셔틀버스</strong><span data-value="shuttle">셔틀버스 정보를 입력해 주세요</span></li>
         <li><strong>주차</strong><span data-value="parking">주차 정보를 입력해 주세요</span></li>
       </ul>
@@ -759,8 +776,8 @@
         </button>
       </div>
       <div class="gallery-controls">
-        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진">←</button>
-        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진">→</button>
+        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진"><img src="assets/arrow-left.svg" alt=""></button>
+        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진"><img src="assets/arrow-right.svg" alt=""></button>
       </div>
     </section>
 
@@ -841,8 +858,8 @@
   <dialog class="lightbox-dialog" id="lightbox" aria-label="웨딩 사진 크게 보기">
     <button class="dialog-close lightbox-close" type="button" data-close-dialog aria-label="닫기">×</button>
     <div class="lightbox-stage" id="lightbox-stage"></div>
-    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진">←</button>
-    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진">→</button>
+    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진"><img src="assets/arrow-left.svg" alt=""></button>
+    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진"><img src="assets/arrow-right.svg" alt=""></button>
     <p class="lightbox-count" id="lightbox-count"></p>
   </dialog>
 
@@ -879,8 +896,27 @@
         venue: "아르베",
         address: "서울 강남구 봉은사로 302",
         telephone: "02-564-7031",
-        subway: "수인분당선·9호선 선정릉역 4번 출구에서 354m\n9호선 언주역 5번 출구에서 도보 5분",
-        bus: "아크로힐스논현(구 경복아파트): 23-138, 23-273 / 지선 3412, 6411\n스포월드·라움아트센터(구 경복아파트): 23-271, 23-272 / 간선 141, 242",
+        subway: [
+          { name: "수인분당선", detail: "선정릉역 4번 출구에서 354m", color: "suin" },
+          { name: "9호선", detail: "선정릉역 4번 출구에서 354m", color: "line-nine" },
+          { name: "9호선", detail: "언주역 5번 출구에서 도보 5분", color: "line-nine" }
+        ],
+        bus: [
+          {
+            stop: "아크로힐스논현(구 경복아파트)",
+            routes: [
+              { numbers: "23-138, 23-273", color: "regional" },
+              { label: "지선", numbers: "3412, 6411", color: "branch" }
+            ]
+          },
+          {
+            stop: "스포월드·라움아트센터(구 경복아파트)",
+            routes: [
+              { numbers: "23-271, 23-272", color: "regional" },
+              { label: "간선", numbers: "141, 242", color: "trunk" }
+            ]
+          }
+        ],
         shuttle: "선정릉역 1번 출구 50m 앞 승하차\n배차 간격 5~7분, 웨딩홀 입구 승하차",
         parking: "외부 주차장에 먼저 주차 후 웨딩홀로 이동해 주세요.\n도보 약 5분 · 2시간 무료 주차\n1주차장: 서울 강남구 봉은사로 237-12\n2주차장: 서울 강남구 언주로 603 국민은행\n주차 혼잡이 예상되어 대중교통 이용을 권장합니다."
       },
@@ -910,6 +946,48 @@
       });
     }
 
+    function formatCeremonyTime(value) {
+      const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(value || "");
+      if (!match) return value || "";
+      const hour = Number(match[1]);
+      return `${hour < 12 ? "오전" : "오후"} ${hour % 12 || 12}시 ${match[2]}분`;
+    }
+
+    function createRouteLine(label, numbers, color) {
+      const line = document.createElement("div");
+      line.className = "route-line";
+      const dot = document.createElement("span");
+      dot.className = `route-dot route-dot--${color}`;
+      dot.setAttribute("aria-hidden", "true");
+      const text = document.createElement("span");
+      text.textContent = [label, numbers].filter(Boolean).join(" ");
+      line.append(dot, text);
+      return line;
+    }
+
+    function renderTransit() {
+      const subwayRoutes = $("#subway-routes");
+      wedding.ceremony.subway.forEach((route) => {
+        subwayRoutes.append(createRouteLine(route.name, route.detail, route.color));
+      });
+
+      const busRoutes = $("#bus-routes");
+      wedding.ceremony.bus.forEach((stop) => {
+        const group = document.createElement("div");
+        group.className = "bus-stop";
+        const stopName = document.createElement("p");
+        stopName.className = "bus-stop-name";
+        stopName.textContent = stop.stop;
+        const lines = document.createElement("div");
+        lines.className = "route-list";
+        stop.routes.forEach((route) => {
+          lines.append(createRouteLine(route.label, route.numbers, route.color));
+        });
+        group.append(stopName, lines);
+        busRoutes.append(group);
+      });
+    }
+
     function formatDate(formatter) {
       return validDate ? formatter.format(date) : "";
     }
@@ -925,14 +1003,14 @@
     setValue("brideParents", wedding.bride.parents.filter(Boolean).join(" · "), "신부 부모님 성함");
     setValue("shortDate", shortDate, "날짜를 입력해 주세요");
     setValue("dateHeading", dateHeading, "예식 날짜를 입력해 주세요");
-    setValue("time", wedding.ceremony.time, "예식 시간을 입력해 주세요");
-    setValue("weekdayTime", validDate ? `${weekdayNames[date.getDay()]} ${wedding.ceremony.time || ""}`.trim() : "예식 날짜와 시간을 입력해 주세요", "예식 날짜와 시간을 입력해 주세요");
+    const ceremonyTime = formatCeremonyTime(wedding.ceremony.time);
+    setValue("time", ceremonyTime, "예식 시간을 입력해 주세요");
+    setValue("weekdayTime", validDate ? `${weekdayNames[date.getDay()]} ${ceremonyTime}`.trim() : "예식 날짜와 시간을 입력해 주세요", "예식 날짜와 시간을 입력해 주세요");
     setValue("englishDate", englishDate, "WEDDING DAY");
     setValue("venue", wedding.ceremony.venue, "예식장 이름을 입력해 주세요");
     setValue("address", wedding.ceremony.address, "주소를 입력해 주세요");
     setValue("telephone", wedding.ceremony.telephone, "전화번호를 입력해 주세요");
-    setValue("subway", wedding.ceremony.subway, "가까운 역과 출구 정보를 입력해 주세요");
-    setValue("bus", wedding.ceremony.bus, "버스 정보를 입력해 주세요");
+    renderTransit();
     setValue("shuttle", wedding.ceremony.shuttle, "셔틀버스 정보를 입력해 주세요");
     setValue("parking", wedding.ceremony.parking, "주차 정보를 입력해 주세요");
     setValue("message", wedding.message, "저희 두 사람이 사랑으로 하나 되는 날,\n따뜻한 마음으로 함께해 주시면 감사하겠습니다.");
@@ -1137,8 +1215,7 @@
     function mapUrl(service) {
       const query = encodeURIComponent([wedding.ceremony.venue, wedding.ceremony.address].filter(Boolean).join(" "));
       if (!query) return "";
-      if (service === "naver") return "https://map.naver.com/p/entry/place/1681062430";
-      if (service === "kakao") return `https://map.kakao.com/link/search/${query}`;
+      if (service === "kakao") return "https://map.kakao.com/link/map/191889847";
       return `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
 
@@ -1152,7 +1229,6 @@
       const links = $("#map-links");
       links.replaceChildren();
       [
-        ["naver", "네이버지도"],
         ["kakao", "카카오맵"],
         ["google", "구글지도"]
       ].forEach(([service, label]) => {
