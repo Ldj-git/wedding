@@ -395,33 +395,24 @@
     .gallery-section { padding-left: 0; padding-right: 0; }
     .gallery-heading { padding: 0 30px; }
     .gallery-track {
-      display: flex;
-      gap: 0;
-      overflow-x: auto;
-      margin: 29px 0 18px;
-      padding: 0 0 8px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      overflow: visible;
+      margin: 29px 0 0;
+      padding: 0 22px;
     }
-
-    .gallery-track::-webkit-scrollbar { display: none; }
 
     .photo-frame {
       position: relative;
-      flex: 0 0 100%;
-      height: clamp(480px, 78svh, 700px);
+      width: 100%;
+      min-width: 0;
+      aspect-ratio: 2 / 3;
       overflow: hidden;
       border: 0;
       background: #e6e0d7;
-      scroll-snap-align: center;
       text-align: center;
       cursor: zoom-in;
-    }
-
-    .photo-frame.photo--landscape {
-      height: auto;
-      align-self: center;
-      aspect-ratio: var(--photo-aspect-ratio);
     }
 
     .photo-frame img {
@@ -434,21 +425,27 @@
       mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
     }
 
+    .photo-frame .photo-backdrop {
+      z-index: 0;
+      inset: -14px;
+      width: calc(100% + 28px);
+      height: calc(100% + 28px);
+      object-fit: cover;
+      -webkit-mask-image: none;
+      mask-image: none;
+      filter: blur(16px);
+      opacity: .58;
+    }
+    .photo-frame.photo--landscape img:not(.photo-backdrop) { z-index: 1; object-fit: contain; }
     .photo-frame .photo-placeholder { background: linear-gradient(145deg, #ece7de, #d1c8bb 55%, #b6aa9c); }
 
-    .gallery-controls { display: flex; justify-content: center; gap: 12px; }
-    .icon-button {
-      display: grid;
-      width: 40px;
-      height: 40px;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: transparent;
-      color: #615a51;
-      font-size: 22px;
+    .gallery-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 22px 0 0;
     }
-    .icon-button img { width: 20px; height: 20px; }
+    .gallery-more { min-width: 124px; }
+    .gallery-more[hidden] { display: none; }
 
     .account-section { background: #f6f3ed; }
 
@@ -651,11 +648,16 @@
       z-index: 2;
       top: max(12px, env(safe-area-inset-top));
       right: max(12px, env(safe-area-inset-right));
+      display: grid;
+      place-items: center;
+      padding: 0;
       border: 1px solid #ffffff70;
       border-radius: 50%;
       background: #17161499;
       color: #fff;
     }
+    .lightbox-close svg { display: block; width: 20px; height: 20px; }
+    .lightbox-close path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 1.8; }
     .lightbox-nav {
       position: absolute;
       z-index: 2;
@@ -752,7 +754,7 @@
       .section { padding-right: 24px; padding-left: 24px; }
       .gallery-section { padding-right: 0; padding-left: 0; }
       .gallery-heading { padding-right: 24px; padding-left: 24px; }
-      .photo-frame { flex-basis: 100%; }
+      .gallery-track { padding-right: 18px; padding-left: 18px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -842,9 +844,8 @@
       </div>
       <div class="gallery-track" id="gallery-track" aria-label="웨딩 사진 갤러리">
       </div>
-      <div class="gallery-controls" data-reveal-item>
-        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진"><img src="assets/arrow-left.svg" alt=""></button>
-        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진"><img src="assets/arrow-right.svg" alt=""></button>
+      <div class="gallery-more-wrap" data-reveal-item>
+        <button class="outline-button gallery-more" type="button" id="gallery-more" aria-controls="gallery-track" aria-expanded="false">더보기</button>
       </div>
     </section>
 
@@ -905,7 +906,7 @@
   </dialog>
 
   <dialog class="lightbox-dialog" id="lightbox" aria-label="웨딩 사진 크게 보기">
-    <button class="dialog-close lightbox-close" type="button" data-close-dialog aria-label="닫기">×</button>
+    <button class="dialog-close lightbox-close" type="button" data-close-dialog aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"></path></svg></button>
     <div class="lightbox-stage" id="lightbox-stage"></div>
     <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진"><img src="assets/arrow-left.svg" alt=""></button>
     <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진"><img src="assets/arrow-right.svg" alt=""></button>
@@ -988,6 +989,8 @@
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
     const photoFiles = wedding.photos.filter((path) => typeof path === "string" && path);
     const galleryPhotos = photoFiles.slice(1, -2);
+    const galleryPageSize = 6;
+    let visibleGalleryCount = 0;
     const coverPhoto = photoFiles[0] || "";
     const interludePhoto = photoFiles.length > 2 ? photoFiles[photoFiles.length - 2] : "";
     const closingPhoto = photoFiles.length > 1 ? photoFiles[photoFiles.length - 1] : "";
@@ -1077,6 +1080,13 @@
         if (element.naturalWidth >= element.naturalHeight) {
           photoContainer.classList.add("photo--landscape");
           photoContainer.style.setProperty("--photo-aspect-ratio", `${element.naturalWidth} / ${element.naturalHeight}`);
+          if (photoContainer.classList.contains("photo-frame") && !photoContainer.querySelector(".photo-backdrop")) {
+            const backdrop = element.cloneNode();
+            backdrop.className = "photo-backdrop";
+            backdrop.alt = "";
+            backdrop.setAttribute("aria-hidden", "true");
+            photoContainer.prepend(backdrop);
+          }
         }
       };
       element.addEventListener("load", markPhotoLoaded, { once: true });
@@ -1093,6 +1103,7 @@
         const frame = document.createElement("button");
         frame.className = "photo-frame";
         frame.type = "button";
+        frame.hidden = index >= galleryPageSize;
         frame.dataset.galleryIndex = String(index);
         frame.dataset.revealItem = "media";
         frame.setAttribute("aria-label", `${index + 1}번째 사진 크게 보기`);
@@ -1115,6 +1126,8 @@
         galleryTrack.append(frame);
         setPhoto(image, path);
       });
+      visibleGalleryCount = Math.min(galleryPageSize, galleryPhotos.length);
+      $("#gallery-more").hidden = visibleGalleryCount >= galleryPhotos.length;
     }
 
     setPhoto($('[data-photo="cover"]'), coverPhoto);
@@ -1346,8 +1359,16 @@
     }));
 
     const galleryTrack = $("#gallery-track");
-    $("#gallery-prev").addEventListener("click", () => galleryTrack.scrollBy({ left: -galleryTrack.clientWidth, behavior: "smooth" }));
-    $("#gallery-next").addEventListener("click", () => galleryTrack.scrollBy({ left: galleryTrack.clientWidth, behavior: "smooth" }));
+    $("#gallery-more").addEventListener("click", () => {
+      const nextVisibleCount = Math.min(visibleGalleryCount + galleryPageSize, galleryPhotos.length);
+      $$(".photo-frame", galleryTrack).slice(visibleGalleryCount, nextVisibleCount).forEach((frame) => {
+        frame.hidden = false;
+      });
+      visibleGalleryCount = nextVisibleCount;
+      const hasMore = visibleGalleryCount < galleryPhotos.length;
+      $("#gallery-more").hidden = !hasMore;
+      $("#gallery-more").setAttribute("aria-expanded", String(visibleGalleryCount > galleryPageSize));
+    });
     $("#lightbox-prev").addEventListener("click", () => showLightboxPhoto(activePhoto - 1));
     $("#lightbox-next").addEventListener("click", () => showLightboxPhoto(activePhoto + 1));
 
