@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/fonts/gowun-dodum.css">
-  <title>5월 29일 결혼합니다</title>
+  <title>결혼합니다</title>
   <style>
     :root {
       color-scheme: light;
@@ -1052,8 +1052,9 @@
 
     const englishDate = formatDate(new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" })).toUpperCase();
     const dateHeading = formatDate(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }));
+    const titleDate = formatDate(new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }));
 
-    document.title = "5월 29일 결혼합니다";
+    document.title = `${titleDate ? `${titleDate} ` : ""}${groomName} ♥ ${brideName} 결혼합니다`;
     setValue("groomName", groomName, "신랑 이름");
     setValue("brideName", brideName, "신부 이름");
     setValue("groomParents", wedding.groom.parents.filter(Boolean).join(" · "), "신랑 부모님 성함");
