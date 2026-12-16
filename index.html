@@ -93,19 +93,13 @@
     .hero-copy {
       width: 100%;
       align-self: end;
-      padding: 0 24px 70px;
+      padding: 0 24px 52px;
     }
 
-    .hero-date, .eyebrow, .english-date {
+    .eyebrow, .english-date {
       font-family: var(--serif);
       letter-spacing: .17em;
       text-transform: uppercase;
-    }
-
-    .hero-date {
-      margin: 0 0 16px;
-      font-size: 12px;
-      letter-spacing: .24em;
     }
 
     .hero-script {
@@ -577,6 +571,8 @@
       letter-spacing: .16em;
       text-align: left;
     }
+    .photo--landscape { background: #171513; }
+    .photo--landscape > img { object-fit: contain; }
     .ending-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; padding: 29px 20px; }
 
     .floating-actions {
@@ -674,6 +670,7 @@
     .map-image-content img { width: 100%; height: auto; }
     .lightbox-stage { position: absolute; inset: 0; display: grid; min-height: 0; max-height: none; place-items: center; }
     .lightbox-stage img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+    .lightbox-stage--landscape img { object-fit: contain; }
     .lightbox-stage .photo-placeholder { position: absolute; inset: 0; display: grid; min-height: 0; color: #e6ded2; background: #171513; }
     .lightbox-stage .photo-placeholder .placeholder-mark { font-size: 34px; }
     .lightbox-close {
@@ -806,7 +803,6 @@
       <img class="hero-photo" data-photo="cover" data-reveal-item="media" alt="">
       <span class="hero-photo-hint">사진을 넣어주세요</span>
       <div class="hero-copy">
-        <p class="hero-date" data-value="shortDate" data-reveal-item>날짜를 입력해 주세요</p>
         <h1 class="hero-script" data-reveal-item><span>Getting</span><span>Married</span></h1>
         <p class="hero-names" data-reveal-item><span data-value="groomName">신랑 이름</span><span class="heart">♥</span><span data-value="brideName">신부 이름</span></p>
         <button class="scroll-cue" type="button" data-scroll-to="invitation" data-reveal-item>SCROLL</button>
@@ -1046,8 +1042,6 @@
     const validDate = date && !Number.isNaN(date.getTime());
     const groomName = wedding.groom.name.trim() || "신랑 이름";
     const brideName = wedding.bride.name.trim() || "신부 이름";
-    const weekdayNames = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
-
     function setValue(key, value, fallback) {
       $$(`[data-value="${key}"]`).forEach((element) => {
         element.textContent = value || fallback;
@@ -1100,7 +1094,6 @@
       return validDate ? formatter.format(date) : "";
     }
 
-    const shortDate = formatDate(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric" }));
     const englishDate = formatDate(new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" })).toUpperCase();
     const dateHeading = formatDate(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }));
 
@@ -1109,11 +1102,9 @@
     setValue("brideName", brideName, "신부 이름");
     setValue("groomParents", wedding.groom.parents.filter(Boolean).join(" · "), "신랑 부모님 성함");
     setValue("brideParents", wedding.bride.parents.filter(Boolean).join(" · "), "신부 부모님 성함");
-    setValue("shortDate", shortDate, "날짜를 입력해 주세요");
     setValue("dateHeading", dateHeading, "예식 날짜를 입력해 주세요");
     const ceremonyTime = formatCeremonyTime(wedding.ceremony.time);
     setValue("time", ceremonyTime, "예식 시간을 입력해 주세요");
-    setValue("weekdayTime", validDate ? `${weekdayNames[date.getDay()]} ${ceremonyTime}`.trim() : "예식 날짜와 시간을 입력해 주세요", "예식 날짜와 시간을 입력해 주세요");
     setValue("englishDate", englishDate, "WEDDING DAY");
     setValue("venue", wedding.ceremony.venue, "예식장 이름을 입력해 주세요");
     setValue("address", wedding.ceremony.address, "주소를 입력해 주세요");
@@ -1129,12 +1120,16 @@
     function setPhoto(element, path) {
       if (!element || !path) return;
       const photoContainer = element.parentElement;
-      element.addEventListener("load", () => photoContainer.classList.add("has-photo"), { once: true });
+      const markPhotoLoaded = () => {
+        photoContainer.classList.add("has-photo");
+        if (element.naturalWidth >= element.naturalHeight) photoContainer.classList.add("photo--landscape");
+      };
+      element.addEventListener("load", markPhotoLoaded, { once: true });
       element.addEventListener("error", () => {
         showToast(`사진을 불러오지 못했습니다: ${path}`);
       }, { once: true });
       element.src = path;
-      if (element.complete && element.naturalWidth > 0) photoContainer.classList.add("has-photo");
+      if (element.complete && element.naturalWidth > 0) markPhotoLoaded();
     }
 
     function renderGallery() {
@@ -1391,11 +1386,17 @@
     function showLightboxPhoto(index) {
       activePhoto = (index + galleryPhotos.length) % galleryPhotos.length;
       lightboxStage.replaceChildren();
+      lightboxStage.classList.remove("lightbox-stage--landscape");
       if (galleryPhotos[activePhoto]) {
         const image = document.createElement("img");
-        image.src = galleryPhotos[activePhoto];
         image.alt = `웨딩 사진 ${activePhoto + 1}`;
+        const markLandscape = () => {
+          if (image.naturalWidth >= image.naturalHeight) lightboxStage.classList.add("lightbox-stage--landscape");
+        };
+        image.addEventListener("load", markLandscape, { once: true });
+        image.src = galleryPhotos[activePhoto];
         lightboxStage.append(image);
+        if (image.complete && image.naturalWidth > 0) markLandscape();
       } else {
         const placeholder = document.createElement("div");
         placeholder.className = "photo-placeholder";
