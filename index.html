@@ -1,0 +1,1263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f2">
+  <meta name="description" content="소중한 분들을 결혼식에 초대합니다.">
+  <title>우리의 결혼식에 초대합니다</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fbfaf7;
+      --cream: #f3efe8;
+      --ink: #38342f;
+      --muted: #89847c;
+      --line: #e7e2da;
+      --rose: #b9857d;
+      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #efede9;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a { color: inherit; font: inherit; }
+    button { cursor: pointer; }
+    a { text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .invitation {
+      width: min(100%, 425px);
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 0 50px #342e2410;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(900px, 100svh);
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 24%, #fff8f1 0, #e8ddd0 34%, transparent 64%),
+        linear-gradient(145deg, #d7d1c6, #a69b8a 52%, #756c62);
+      color: #fff;
+      text-align: center;
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, #24211a12 20%, #211d1980 100%);
+      content: "";
+    }
+
+    .hero-photo, .banner-photo, .closing-photo {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-copy {
+      width: 100%;
+      align-self: end;
+      padding: 0 24px 70px;
+    }
+
+    .hero-date, .eyebrow, .english-date {
+      font-family: var(--serif);
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .hero-date {
+      margin: 0 0 16px;
+      font-size: 12px;
+      letter-spacing: .24em;
+    }
+
+    .hero-script {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(62px, 17vw, 94px);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -.08em;
+      line-height: .78;
+      text-shadow: 0 2px 18px #0002;
+    }
+
+    .hero-script span { display: block; }
+    .hero-script span + span { margin-top: 5px; }
+
+    .hero-names {
+      margin: 28px 0 0;
+      font-size: 14px;
+      letter-spacing: .14em;
+    }
+
+    .hero-names .heart { padding: 0 8px; color: #f5d2c8; }
+    .hero-photo-hint, .banner-hint, .closing-hint {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      color: #ffffffc9;
+      font-size: 10px;
+      letter-spacing: .14em;
+      transform: translateX(-50%);
+    }
+
+    .hero.has-photo .hero-photo-hint,
+    .banner.has-photo .banner-hint,
+    .closing.has-photo .closing-hint { display: none; }
+
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin-top: 40px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 10px;
+      letter-spacing: .2em;
+    }
+
+    .scroll-cue::after {
+      width: 1px;
+      height: 36px;
+      background: #ffffffa6;
+      content: "";
+    }
+
+    .photo-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: #6f685f;
+      background:
+        radial-gradient(ellipse at 50% 35%, #fff9f0b5, transparent 56%),
+        linear-gradient(145deg, #e3ddd3, #beb4a6 54%, #968c7e);
+      text-align: center;
+    }
+
+    .photo-placeholder .placeholder-mark {
+      display: block;
+      margin-bottom: 5px;
+      font-family: var(--serif);
+      font-size: 44px;
+      font-style: italic;
+      line-height: 1;
+    }
+
+    .photo-placeholder small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .14em;
+    }
+
+    .hero.has-photo .photo-placeholder,
+    .photo-frame.has-photo .photo-placeholder,
+    .banner.has-photo .photo-placeholder,
+    .closing.has-photo .photo-placeholder { display: none; }
+
+    .hero.has-photo::after { background: linear-gradient(180deg, #1d1b190a 25%, #1d1b197a 100%); }
+
+    .section {
+      padding: 90px 34px;
+      text-align: center;
+    }
+
+    .section + .section { border-top: 1px solid #e8e4de66; }
+
+    .eyebrow {
+      margin: 0 0 13px;
+      color: var(--rose);
+      font-size: 11px;
+      letter-spacing: .2em;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 400;
+      letter-spacing: .04em;
+    }
+
+    .intro-quote {
+      margin: 32px 0 0;
+      color: #716b63;
+      font-family: var(--serif);
+      font-size: 17px;
+      line-height: 2;
+    }
+
+    .intro-message {
+      max-width: 320px;
+      margin: 30px auto 0;
+      color: #625e57;
+      font-size: 14px;
+      line-height: 2.15;
+      white-space: pre-line;
+    }
+
+    .family-block {
+      display: grid;
+      gap: 13px;
+      max-width: 340px;
+      margin: 38px auto 0;
+      padding-top: 27px;
+      border-top: 1px solid var(--line);
+    }
+
+    .family-line { margin: 0; color: #625d55; font-size: 13px; }
+    .family-line strong { color: var(--ink); font-size: 15px; font-weight: 500; }
+    .family-line .parents { color: var(--muted); }
+
+    .pill-button, .outline-button {
+      display: inline-flex;
+      min-height: 46px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      font-size: 13px;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+    .pill-button:hover, .outline-button:hover { transform: translateY(-2px); }
+    .pill-button.dark { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .contact-button { margin-top: 25px; }
+
+    .date-section { padding-top: 78px; padding-bottom: 84px; background: #f6f3ed; }
+
+    .date-heading { margin: 0; font-family: var(--serif); font-size: 32px; font-weight: 400; }
+    .date-subheading { margin: 7px 0 29px; color: #736d64; font-size: 14px; }
+
+    .calendar {
+      max-width: 335px;
+      margin: 0 auto;
+      padding: 20px 14px 15px;
+      border-top: 1px solid #dcd5ca;
+      border-bottom: 1px solid #dcd5ca;
+    }
+
+    .calendar-month {
+      margin: 0 0 13px;
+      font-family: var(--serif);
+      font-size: 15px;
+      letter-spacing: .08em;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px 0;
+      color: #777168;
+      font-size: 12px;
+    }
+
+    .calendar-grid span { display: grid; min-height: 32px; place-items: center; }
+    .calendar-grid .weekday { color: #aaa399; font-size: 10px; }
+    .calendar-grid .wedding-day { position: relative; color: #fff; }
+    .calendar-grid .wedding-day::before {
+      position: absolute;
+      z-index: 0;
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: var(--rose);
+      content: "";
+    }
+    .calendar-grid .wedding-day { isolation: isolate; }
+    .calendar-grid .wedding-day::after { position: absolute; z-index: -1; content: ""; }
+    .calendar-grid .wedding-day { text-shadow: none; }
+    .calendar-grid .wedding-day > span { position: relative; z-index: 1; }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 21px;
+      margin: 28px 0 0;
+      color: #5e5952;
+      font-family: var(--serif);
+    }
+
+    .countdown span { display: grid; font-size: 23px; line-height: 1.2; }
+    .countdown small { margin-top: 5px; color: #9a9389; font-family: var(--sans); font-size: 9px; letter-spacing: .1em; }
+    .countdown-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+
+    .location-address { margin: 27px 0 0; font-size: 14px; }
+    .location-address strong { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 500; }
+    .location-address span { display: block; color: var(--muted); font-size: 13px; }
+
+    .map-illustration {
+      position: relative;
+      display: grid;
+      height: 205px;
+      place-items: center;
+      overflow: hidden;
+      margin: 25px 0 20px;
+      border: 1px solid #e7e3dc;
+      background:
+        linear-gradient(30deg, transparent 45%, #e9e3da 45.5%, #e9e3da 47%, transparent 47.5%),
+        linear-gradient(145deg, transparent 29%, #e4e9df 29.5%, #e4e9df 45%, transparent 45.5%),
+        linear-gradient(85deg, transparent 54%, #ece5dc 54.5%, #ece5dc 57%, transparent 57.5%),
+        #f0eee8;
+    }
+
+    .map-illustration::before, .map-illustration::after {
+      position: absolute;
+      width: 150%;
+      height: 1px;
+      background: #d7d0c4;
+      content: "";
+      transform: rotate(-24deg);
+    }
+
+    .map-illustration::after { transform: rotate(38deg); }
+
+    .map-pin {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 6px solid #ffffffa8;
+      border-radius: 50% 50% 50% 0;
+      background: var(--rose);
+      color: white;
+      box-shadow: 0 2px 8px #3a302325;
+      transform: rotate(-45deg);
+    }
+
+    .map-pin span { transform: rotate(45deg); }
+    .map-caption {
+      position: absolute;
+      z-index: 1;
+      bottom: 28px;
+      padding: 4px 11px;
+      border-radius: 20px;
+      background: #fff;
+      color: #514a42;
+      font-size: 11px;
+      box-shadow: 0 2px 8px #3a302315;
+    }
+
+    .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .button-row .outline-button { min-width: 94px; min-height: 40px; padding: 7px 13px; font-size: 12px; }
+
+    .transport {
+      display: grid;
+      gap: 0;
+      margin: 29px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      text-align: left;
+      list-style: none;
+    }
+
+    .transport li { padding: 17px 5px; border-bottom: 1px solid var(--line); }
+    .transport strong { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 500; }
+    .transport span { display: block; color: #777168; font-size: 12px; line-height: 1.8; white-space: pre-line; }
+
+    .info-card {
+      margin-top: 25px;
+      padding: 25px 21px;
+      border: 1px solid var(--line);
+      background: #fffefa;
+      text-align: left;
+    }
+
+    .info-card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 500; }
+    .info-card p { margin: 0; color: #777168; font-size: 13px; line-height: 1.9; white-space: pre-line; }
+
+    .gallery-section { padding-left: 0; padding-right: 0; }
+    .gallery-heading { padding: 0 30px; }
+    .gallery-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      margin: 29px 0 18px;
+      padding: 0 26px 8px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .gallery-track::-webkit-scrollbar { display: none; }
+
+    .photo-frame {
+      position: relative;
+      flex: 0 0 76%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border: 0;
+      background: #e6e0d7;
+      scroll-snap-align: center;
+      text-align: center;
+    }
+
+    .photo-frame img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-frame .photo-placeholder { background: linear-gradient(145deg, #ece7de, #d1c8bb 55%, #b6aa9c); }
+
+    .gallery-controls { display: flex; justify-content: center; gap: 12px; }
+    .icon-button {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: #615a51;
+      font-size: 18px;
+    }
+
+    .account-section { background: #f6f3ed; }
+
+    .account-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+      margin: 27px 0 0;
+      border-bottom: 1px solid #dcd5ca;
+    }
+
+    .account-tab {
+      position: relative;
+      padding: 0 4px 11px;
+      border: 0;
+      background: transparent;
+      color: #9a9389;
+      font-size: 13px;
+    }
+
+    .account-tab[aria-selected="true"] { color: var(--ink); }
+    .account-tab[aria-selected="true"]::after {
+      position: absolute;
+      right: 0;
+      bottom: -1px;
+      left: 0;
+      height: 2px;
+      background: var(--rose);
+      content: "";
+    }
+
+    .account-list { display: grid; gap: 10px; margin-top: 18px; text-align: left; }
+    .account-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 15px 15px 17px;
+      border: 1px solid #e8e2d9;
+      background: #fffefa;
+    }
+
+    .account-holder { display: block; font-size: 13px; }
+    .account-bank { display: block; color: #80796f; font-size: 12px; }
+    .copy-account {
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: transparent;
+      color: #6b645b;
+      font-size: 11px;
+    }
+
+    .account-note { margin: 18px 0 0; color: var(--muted); font-size: 11px; }
+
+    .banner {
+      position: relative;
+      display: grid;
+      min-height: 490px;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(140deg, #ded7ce, #a99b8b);
+      color: #fff;
+      text-align: center;
+    }
+
+    .banner::after, .closing::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(180deg, #27231d38, #27231d55);
+      content: "";
+    }
+
+    .banner.has-photo::after { background: #1e1b1933; }
+    .banner-copy { padding: 40px 25px; }
+    .banner-copy p { margin: 4px 0; font-family: var(--serif); font-size: 36px; line-height: 1.2; }
+    .banner-date { margin-top: 22px !important; font-size: 13px !important; letter-spacing: .17em; }
+    .banner-time { margin-top: 4px !important; font-family: var(--sans) !important; font-size: 12px !important; letter-spacing: .11em; }
+
+    .closing {
+      position: relative;
+      display: grid;
+      min-height: 520px;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(145deg, #e7e1d8, #b8ac9d);
+      color: #fff;
+      text-align: center;
+    }
+
+    .closing::after { background: linear-gradient(180deg, #29251d12, #29251d73); }
+    .closing-copy { align-self: end; padding: 40px 20px 56px; }
+    .closing-date { margin: 0 0 12px; font-family: var(--serif); font-size: 13px; letter-spacing: .17em; }
+    .closing-names { margin: 0; font-family: var(--serif); font-size: 24px; }
+    .closing-message { margin: 25px 0 0; font-size: 13px; letter-spacing: .08em; }
+    .ending-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; padding: 29px 20px; }
+
+    .floating-actions {
+      position: fixed;
+      z-index: 5;
+      right: max(16px, calc((100vw - 425px) / 2 + 17px));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      display: grid;
+      gap: 9px;
+    }
+
+    .floating-actions button {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid #e7e1d8;
+      border-radius: 50%;
+      background: #fffefaed;
+      color: #514a42;
+      box-shadow: 0 4px 18px #332b2019;
+      font-size: 18px;
+      backdrop-filter: blur(8px);
+    }
+
+    .site-footer {
+      padding: 8px 20px 34px;
+      color: #a39c92;
+      font-family: var(--serif);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-align: center;
+    }
+
+    dialog {
+      width: min(calc(100% - 34px), 440px);
+      max-height: min(86vh, 760px);
+      padding: 0;
+      overflow: auto;
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 18px 70px #17130e38;
+    }
+
+    dialog::backdrop { background: #26221d91; backdrop-filter: blur(3px); }
+
+    .dialog-inner { padding: 29px 26px 27px; text-align: center; }
+    .dialog-close {
+      position: absolute;
+      top: 10px;
+      right: 11px;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: #665f56;
+      font-size: 24px;
+    }
+
+    .dialog-title { margin: 4px 0 8px; font-size: 18px; font-weight: 400; }
+    .dialog-copy { margin: 0 0 21px; color: #827a71; font-size: 13px; }
+    .contact-list { display: grid; gap: 9px; }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .contact-item span { font-size: 13px; }
+    .contact-item a, .contact-item em { color: #80796f; font-size: 12px; font-style: normal; }
+    .lightbox-dialog { width: min(calc(100% - 20px), 650px); background: #171614; color: #fff; }
+    .lightbox-stage { position: relative; display: grid; min-height: 45vh; max-height: 78vh; place-items: center; }
+    .lightbox-stage img { max-width: 100%; max-height: 78vh; object-fit: contain; }
+    .lightbox-stage .photo-placeholder { position: relative; min-height: 45vh; color: #e6ded2; background: #37332e; }
+    .lightbox-stage .photo-placeholder .placeholder-mark { font-size: 34px; }
+    .lightbox-close { z-index: 2; color: #fff; }
+    .lightbox-nav {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid #ffffff70;
+      border-radius: 50%;
+      background: #17161499;
+      color: white;
+      transform: translateY(-50%);
+    }
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+    .lightbox-count { margin: 0; padding: 10px; color: #ddd6cc; font-size: 12px; text-align: center; }
+    .toast {
+      position: fixed;
+      z-index: 10;
+      right: 50%;
+      bottom: 24px;
+      padding: 10px 18px;
+      border-radius: 24px;
+      background: #38342fee;
+      color: #fff;
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(50%, 8px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.visible { opacity: 1; transform: translate(50%, 0); }
+
+    [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s ease; }
+    [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    .hero [data-reveal] { opacity: 1; transform: none; }
+
+    @media (min-width: 700px) {
+      .hero { min-height: 900px; }
+      .section { padding-top: 105px; padding-bottom: 105px; }
+    }
+
+    @media (max-width: 380px) {
+      .section { padding-right: 24px; padding-left: 24px; }
+      .photo-frame { flex-basis: 82%; }
+      .floating-actions { right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      [data-reveal] { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation">
+    <section class="hero" id="top" aria-label="결혼식 초대장 표지">
+      <img class="hero-photo" data-photo="cover" alt="">
+      <span class="hero-photo-hint">사진을 넣어주세요</span>
+      <div class="hero-copy" data-reveal>
+        <p class="hero-date" data-value="shortDate">날짜를 입력해 주세요</p>
+        <h1 class="hero-script"><span>Getting</span><span>Married</span></h1>
+        <p class="hero-names"><span data-value="groomName">신랑 이름</span><span class="heart">♥</span><span data-value="brideName">신부 이름</span></p>
+        <button class="scroll-cue" type="button" data-scroll-to="invitation">SCROLL</button>
+      </div>
+    </section>
+
+    <section class="section" id="invitation" data-reveal>
+      <p class="eyebrow">INVITATION</p>
+      <h2 class="section-title">소중한 분들을 초대합니다</h2>
+      <p class="intro-quote">서로의 계절이 되어<br>같은 길을 걸어가려 합니다.</p>
+      <p class="intro-message" data-value="message">저희 두 사람이 사랑으로 하나 되는 날,<br>따뜻한 마음으로 함께해 주시면 감사하겠습니다.</p>
+      <div class="family-block">
+        <p class="family-line"><span class="parents" data-value="groomParents">신랑 부모님 성함</span>의 아들 <strong data-value="groomName">신랑 이름</strong></p>
+        <p class="family-line"><span class="parents" data-value="brideParents">신부 부모님 성함</span>의 딸 <strong data-value="brideName">신부 이름</strong></p>
+      </div>
+      <button class="pill-button contact-button" type="button" data-open="contact">연락하기 <span aria-hidden="true">⌕</span></button>
+    </section>
+
+    <section class="section date-section" id="date" data-reveal>
+      <p class="eyebrow">OUR WEDDING DAY</p>
+      <h2 class="date-heading" data-value="dateHeading">예식 날짜</h2>
+      <p class="date-subheading" data-value="time">예식 시간을 입력해 주세요</p>
+      <div class="calendar" aria-label="결혼식 달력">
+        <p class="calendar-month" id="calendar-month">날짜를 입력해 주세요</p>
+        <div class="calendar-grid" id="calendar-grid"></div>
+      </div>
+      <div class="countdown" id="countdown" aria-live="polite"></div>
+      <p class="countdown-note" id="countdown-note">소중한 날을 기다리고 있습니다.</p>
+      <button class="outline-button" type="button" id="calendar-download" style="margin-top:22px">일정 저장하기</button>
+    </section>
+
+    <section class="section" id="location" data-reveal>
+      <p class="eyebrow">LOCATION</p>
+      <h2 class="section-title">오시는 길</h2>
+      <p class="location-address"><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span><span data-value="telephone">전화번호를 입력해 주세요</span></p>
+      <div class="map-illustration" aria-label="예식 장소 위치 안내">
+        <span class="map-pin" aria-hidden="true"><span>♥</span></span>
+        <span class="map-caption" data-value="venue">예식장 이름</span>
+      </div>
+      <div class="button-row" aria-label="지도 앱에서 열기">
+        <button class="outline-button" type="button" data-map="naver">네이버지도</button>
+        <button class="outline-button" type="button" data-map="kakao">카카오맵</button>
+        <button class="outline-button" type="button" data-map="google">구글지도</button>
+      </div>
+      <ul class="transport">
+        <li><strong>지하철</strong><span data-value="subway">가까운 역과 출구 정보를 입력해 주세요</span></li>
+        <li><strong>버스 · 기타</strong><span data-value="transport">버스 및 주차 정보를 입력해 주세요</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="information" data-reveal>
+      <p class="eyebrow">INFORMATION</p>
+      <h2 class="section-title">예식정보 및 안내사항</h2>
+      <div class="info-card">
+        <h3 data-value="noticeTitle">안내 문구</h3>
+        <p data-value="notice">예식 관련 안내사항을 입력해 주세요.</p>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery" data-reveal>
+      <div class="gallery-heading">
+        <p class="eyebrow">GALLERY</p>
+        <h2 class="section-title">우리의 순간</h2>
+      </div>
+      <div class="gallery-track" id="gallery-track" aria-label="웨딩 사진 갤러리">
+        <button class="photo-frame" type="button" data-gallery-index="0" aria-label="첫 번째 사진 크게 보기">
+          <img data-gallery-photo="0" alt="웨딩 사진 1">
+          <span class="photo-placeholder"><span><span class="placeholder-mark">01</span><small>사진을 넣어주세요</small></span></span>
+        </button>
+        <button class="photo-frame" type="button" data-gallery-index="1" aria-label="두 번째 사진 크게 보기">
+          <img data-gallery-photo="1" alt="웨딩 사진 2">
+          <span class="photo-placeholder"><span><span class="placeholder-mark">02</span><small>사진을 넣어주세요</small></span></span>
+        </button>
+        <button class="photo-frame" type="button" data-gallery-index="2" aria-label="세 번째 사진 크게 보기">
+          <img data-gallery-photo="2" alt="웨딩 사진 3">
+          <span class="photo-placeholder"><span><span class="placeholder-mark">03</span><small>사진을 넣어주세요</small></span></span>
+        </button>
+        <button class="photo-frame" type="button" data-gallery-index="3" aria-label="네 번째 사진 크게 보기">
+          <img data-gallery-photo="3" alt="웨딩 사진 4">
+          <span class="photo-placeholder"><span><span class="placeholder-mark">04</span><small>사진을 넣어주세요</small></span></span>
+        </button>
+        <button class="photo-frame" type="button" data-gallery-index="4" aria-label="다섯 번째 사진 크게 보기">
+          <img data-gallery-photo="4" alt="웨딩 사진 5">
+          <span class="photo-placeholder"><span><span class="placeholder-mark">05</span><small>사진을 넣어주세요</small></span></span>
+        </button>
+      </div>
+      <div class="gallery-controls">
+        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진">‹</button>
+        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진">›</button>
+      </div>
+    </section>
+
+    <section class="section account-section" id="account" data-reveal>
+      <p class="eyebrow">ACCOUNT</p>
+      <h2 class="section-title">마음 전하실 곳</h2>
+      <p class="intro-message">축하의 마음을 전하실 수 있도록<br>계좌 정보를 안내드립니다.</p>
+      <div class="account-tabs" role="tablist" aria-label="계좌 안내">
+        <button class="account-tab" type="button" role="tab" id="groom-tab" aria-selected="true" aria-controls="account-list" data-account-tab="groom">신랑측</button>
+        <button class="account-tab" type="button" role="tab" id="bride-tab" aria-selected="false" aria-controls="account-list" data-account-tab="bride">신부측</button>
+      </div>
+      <div class="account-list" id="account-list" role="tabpanel" aria-labelledby="groom-tab"></div>
+      <p class="account-note">계좌번호를 누르면 복사할 수 있습니다.</p>
+    </section>
+
+    <section class="banner" data-reveal>
+      <img class="banner-photo" data-photo="banner" alt="">
+      <span class="banner-hint">사진을 넣어주세요</span>
+      <div class="banner-copy">
+        <p>JOIN US</p><p>AS</p><p>WE</p><p>BECOME ONE</p>
+        <p class="banner-date" data-value="shortDate">날짜를 입력해 주세요</p>
+        <p class="banner-time" data-value="weekdayTime">예식 시간을 입력해 주세요</p>
+      </div>
+    </section>
+
+    <section class="closing" data-reveal>
+      <img class="closing-photo" data-photo="closing" alt="">
+      <span class="closing-hint">사진을 넣어주세요</span>
+      <div class="closing-copy">
+        <p class="closing-date english-date" data-value="englishDate">WEDDING DAY</p>
+        <p class="closing-names"><span data-value="groomName">신랑 이름</span><span> / </span><span data-value="brideName">신부 이름</span></p>
+        <p class="closing-message" data-value="closingMessage">잘 살겠습니다.</p>
+      </div>
+    </section>
+
+    <div class="ending-actions">
+      <button class="pill-button dark" type="button" id="share-invitation">초대장 공유하기</button>
+      <button class="outline-button" type="button" data-scroll-to="top">처음으로</button>
+    </div>
+    <footer class="site-footer">BE OUR WITNESS · AS WE START FOREVER</footer>
+  </main>
+
+  <div class="floating-actions" aria-label="빠른 이동">
+    <button type="button" data-scroll-to="location" aria-label="오시는 길로 이동">⌖</button>
+    <button type="button" data-scroll-to="account" aria-label="계좌 안내로 이동">♡</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="contact-dialog" aria-labelledby="contact-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
+    <div class="dialog-inner">
+      <p class="eyebrow">CONTACT</p>
+      <h2 class="dialog-title" id="contact-title">연락하기</h2>
+      <p class="dialog-copy">궁금하신 점은 편하게 연락해 주세요.</p>
+      <div class="contact-list" id="contact-list"></div>
+    </div>
+  </dialog>
+
+  <dialog id="map-dialog" aria-labelledby="map-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
+    <div class="dialog-inner">
+      <p class="eyebrow">DIRECTIONS</p>
+      <h2 class="dialog-title" id="map-title">길 안내</h2>
+      <p class="dialog-copy" id="map-copy"></p>
+      <div class="button-row" id="map-links"></div>
+    </div>
+  </dialog>
+
+  <dialog class="lightbox-dialog" id="lightbox" aria-label="웨딩 사진 크게 보기">
+    <button class="dialog-close lightbox-close" type="button" data-close-dialog aria-label="닫기">×</button>
+    <div class="lightbox-stage" id="lightbox-stage"></div>
+    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진">‹</button>
+    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진">›</button>
+    <p class="lightbox-count" id="lightbox-count"></p>
+  </dialog>
+
+  <dialog id="message-dialog" aria-labelledby="message-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
+    <div class="dialog-inner">
+      <p class="eyebrow">NOTICE</p>
+      <h2 class="dialog-title" id="message-title">안내</h2>
+      <p class="dialog-copy" id="message-copy"></p>
+      <button class="pill-button dark" type="button" data-close-dialog>확인</button>
+    </div>
+  </dialog>
+
+  <script>
+    // 사진과 개인정보는 이 설정에 입력해 주세요. 사진 경로는 저장소 기준 상대 경로를 사용합니다.
+    const wedding = {
+      groom: {
+        name: "",
+        parents: ["", ""],
+        parentPhones: ["", ""],
+        phone: "",
+        accounts: [{ holder: "", bank: "", number: "" }]
+      },
+      bride: {
+        name: "",
+        parents: ["", ""],
+        parentPhones: ["", ""],
+        phone: "",
+        accounts: [{ holder: "", bank: "", number: "" }]
+      },
+      ceremony: {
+        date: "",
+        time: "",
+        venue: "",
+        address: "",
+        telephone: "",
+        subway: "",
+        transport: ""
+      },
+      message: "",
+      noticeTitle: "",
+      notice: "",
+      closingMessage: "",
+      photos: {
+        cover: "",
+        banner: "",
+        closing: "",
+        gallery: ["", "", "", "", ""]
+      }
+    };
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const date = wedding.ceremony.date ? new Date(`${wedding.ceremony.date}T${wedding.ceremony.time || "00:00"}:00`) : null;
+    const validDate = date && !Number.isNaN(date.getTime());
+    const groomName = wedding.groom.name.trim() || "신랑 이름";
+    const brideName = wedding.bride.name.trim() || "신부 이름";
+    const weekdayNames = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+
+    function setValue(key, value, fallback) {
+      $$(`[data-value="${key}"]`).forEach((element) => {
+        element.textContent = value || fallback;
+      });
+    }
+
+    function formatDate(formatter) {
+      return validDate ? formatter.format(date) : "";
+    }
+
+    const shortDate = formatDate(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric" }));
+    const englishDate = formatDate(new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" })).toUpperCase();
+    const dateHeading = formatDate(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }));
+
+    document.title = groomName === "신랑 이름" && brideName === "신부 이름"
+      ? "우리의 결혼식에 초대합니다"
+      : `${groomName} ♥ ${brideName} 결혼합니다`;
+    setValue("groomName", groomName, "신랑 이름");
+    setValue("brideName", brideName, "신부 이름");
+    setValue("groomParents", wedding.groom.parents.filter(Boolean).join(" · "), "신랑 부모님 성함");
+    setValue("brideParents", wedding.bride.parents.filter(Boolean).join(" · "), "신부 부모님 성함");
+    setValue("shortDate", shortDate, "날짜를 입력해 주세요");
+    setValue("dateHeading", dateHeading, "예식 날짜를 입력해 주세요");
+    setValue("time", wedding.ceremony.time, "예식 시간을 입력해 주세요");
+    setValue("weekdayTime", validDate ? `${weekdayNames[date.getDay()]} ${wedding.ceremony.time || ""}`.trim() : "예식 날짜와 시간을 입력해 주세요", "예식 날짜와 시간을 입력해 주세요");
+    setValue("englishDate", englishDate, "WEDDING DAY");
+    setValue("venue", wedding.ceremony.venue, "예식장 이름을 입력해 주세요");
+    setValue("address", wedding.ceremony.address, "주소를 입력해 주세요");
+    setValue("telephone", wedding.ceremony.telephone, "전화번호를 입력해 주세요");
+    setValue("subway", wedding.ceremony.subway, "가까운 역과 출구 정보를 입력해 주세요");
+    setValue("transport", wedding.ceremony.transport, "버스 및 주차 정보를 입력해 주세요");
+    setValue("message", wedding.message, "저희 두 사람이 사랑으로 하나 되는 날,\n따뜻한 마음으로 함께해 주시면 감사하겠습니다.");
+    setValue("noticeTitle", wedding.noticeTitle, "안내 문구");
+    setValue("notice", wedding.notice, "예식 관련 안내사항을 입력해 주세요.");
+    setValue("closingMessage", wedding.closingMessage, "잘 살겠습니다.");
+
+    function setPhoto(element, path) {
+      if (!path) return;
+      element.src = path;
+      element.addEventListener("load", () => element.parentElement.classList.add("has-photo"), { once: true });
+      element.addEventListener("error", () => {
+        showToast(`사진을 불러오지 못했습니다: ${path}`);
+      }, { once: true });
+    }
+
+    setPhoto($('[data-photo="cover"]'), wedding.photos.cover);
+    setPhoto($('[data-photo="banner"]'), wedding.photos.banner);
+    setPhoto($('[data-photo="closing"]'), wedding.photos.closing);
+    $$("[data-gallery-photo]").forEach((image) => {
+      const path = wedding.photos.gallery[Number(image.dataset.galleryPhoto)];
+      if (path) setPhoto(image, path);
+    });
+
+    const calendarMonth = $("#calendar-month");
+    const calendarGrid = $("#calendar-grid");
+    const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+    weekdays.forEach((day) => {
+      const cell = document.createElement("span");
+      cell.className = "weekday";
+      cell.textContent = day;
+      calendarGrid.append(cell);
+    });
+
+    if (validDate) {
+      calendarMonth.textContent = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}`;
+      const firstDay = new Date(date.getFullYear(), date.getMonth(), 1).getDay();
+      const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+      for (let blank = 0; blank < firstDay; blank += 1) calendarGrid.append(document.createElement("span"));
+      for (let day = 1; day <= daysInMonth; day += 1) {
+        const cell = document.createElement("span");
+        if (day === date.getDate()) {
+          cell.className = "wedding-day";
+          const number = document.createElement("span");
+          number.textContent = String(day);
+          cell.append(number);
+        } else {
+          cell.textContent = String(day);
+        }
+        calendarGrid.append(cell);
+      }
+    } else {
+      calendarMonth.textContent = "예식 날짜를 입력해 주세요";
+    }
+
+    const countdown = $("#countdown");
+    const countdownNote = $("#countdown-note");
+    const countdownUnits = [
+      ["일", "DAYS"],
+      ["시간", "HOURS"],
+      ["분", "MIN"],
+      ["초", "SEC"]
+    ];
+
+    function updateCountdown() {
+      if (!validDate) return;
+      const remaining = date.getTime() - Date.now();
+      if (remaining <= 0) {
+        countdown.replaceChildren();
+        countdownNote.textContent = "오늘, 두 분의 새로운 시작을 축복합니다.";
+        return;
+      }
+      const values = [
+        Math.floor(remaining / 86400000),
+        Math.floor((remaining % 86400000) / 3600000),
+        Math.floor((remaining % 3600000) / 60000),
+        Math.floor((remaining % 60000) / 1000)
+      ];
+      countdown.replaceChildren(...values.map((value, index) => {
+        const item = document.createElement("span");
+        item.append(document.createTextNode(String(value)));
+        const label = document.createElement("small");
+        label.textContent = countdownUnits[index][1];
+        item.append(label);
+        return item;
+      }));
+      countdownNote.textContent = `${groomName}, ${brideName}의 결혼식이 다가오고 있습니다.`;
+    }
+
+    updateCountdown();
+    if (validDate) window.setInterval(updateCountdown, 1000);
+
+    const accountList = $("#account-list");
+    let activeAccountSide = "groom";
+
+    function renderAccounts(side) {
+      activeAccountSide = side;
+      const person = wedding[side];
+      const tab = $(`[data-account-tab="${side}"]`);
+      $$(".account-tab").forEach((item) => item.setAttribute("aria-selected", String(item === tab)));
+      accountList.setAttribute("aria-labelledby", tab.id);
+      const accounts = (person.accounts || []).filter((account) => account.holder || account.bank || account.number);
+      if (!accounts.length) {
+        const empty = document.createElement("p");
+        empty.className = "account-note";
+        empty.textContent = "계좌 정보를 입력해 주세요.";
+        accountList.replaceChildren(empty);
+        return;
+      }
+      accountList.replaceChildren(...accounts.map((account) => {
+        const row = document.createElement("div");
+        row.className = "account-row";
+        const details = document.createElement("div");
+        const holder = document.createElement("span");
+        holder.className = "account-holder";
+        holder.textContent = account.holder || `${side === "groom" ? "신랑" : "신부"}측`;
+        const bank = document.createElement("span");
+        bank.className = "account-bank";
+        bank.textContent = [account.bank, account.number].filter(Boolean).join(" · ") || "계좌 정보";
+        details.append(holder, bank);
+        const copy = document.createElement("button");
+        copy.className = "copy-account";
+        copy.type = "button";
+        copy.textContent = "복사";
+        copy.addEventListener("click", () => copyText([account.bank, account.number].filter(Boolean).join(" ")));
+        row.append(details, copy);
+        return row;
+      }));
+    }
+
+    renderAccounts("groom");
+    $$(".account-tab").forEach((tab) => tab.addEventListener("click", () => renderAccounts(tab.dataset.accountTab)));
+
+    const contactList = $("#contact-list");
+    const contactEntries = [
+      { label: "신랑", person: wedding.groom },
+      { label: "신랑 아버지", person: { name: wedding.groom.parents[0], phone: wedding.groom.parentPhones[0] } },
+      { label: "신랑 어머니", person: { name: wedding.groom.parents[1], phone: wedding.groom.parentPhones[1] } },
+      { label: "신부", person: wedding.bride },
+      { label: "신부 아버지", person: { name: wedding.bride.parents[0], phone: wedding.bride.parentPhones[0] } },
+      { label: "신부 어머니", person: { name: wedding.bride.parents[1], phone: wedding.bride.parentPhones[1] } }
+    ];
+
+    contactEntries.forEach(({ label, person }) => {
+      const row = document.createElement("div");
+      row.className = "contact-item";
+      const name = document.createElement("span");
+      name.textContent = person.name || label;
+      if (person.phone) {
+        const call = document.createElement("a");
+        call.href = `tel:${person.phone.replace(/[^\d+]/g, "")}`;
+        call.textContent = person.phone;
+        row.append(name, call);
+      } else {
+        const empty = document.createElement("em");
+        empty.textContent = "연락처를 입력해 주세요";
+        row.append(name, empty);
+      }
+      contactList.append(row);
+    });
+
+    function showToast(message) {
+      const toast = $("#toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.clearTimeout(showToast.timeout);
+      showToast.timeout = window.setTimeout(() => toast.classList.remove("visible"), 2300);
+    }
+
+    async function copyText(value) {
+      if (!value) {
+        showToast("복사할 정보를 입력해 주세요.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(value);
+        showToast("복사되었습니다.");
+      } catch (error) {
+        window.prompt("아래 내용을 복사해 주세요.", value);
+      }
+    }
+
+    function openMessage(title, message) {
+      $("#message-title").textContent = title;
+      $("#message-copy").textContent = message;
+      $("#message-dialog").showModal();
+    }
+
+    function mapUrl(service) {
+      const query = encodeURIComponent([wedding.ceremony.venue, wedding.ceremony.address].filter(Boolean).join(" "));
+      if (!query) return "";
+      if (service === "naver") return `https://map.naver.com/p/search/${query}`;
+      if (service === "kakao") return `https://map.kakao.com/link/search/${query}`;
+      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+    }
+
+    $$("[data-map]").forEach((button) => button.addEventListener("click", () => {
+      if (!wedding.ceremony.address && !wedding.ceremony.venue) {
+        openMessage("장소 정보", "설정에서 예식장 이름이나 주소를 입력해 주세요.");
+        return;
+      }
+      const links = $("#map-links");
+      links.replaceChildren();
+      [
+        ["naver", "네이버지도"],
+        ["kakao", "카카오맵"],
+        ["google", "구글지도"]
+      ].forEach(([service, label]) => {
+        const link = document.createElement("a");
+        link.className = "outline-button";
+        link.href = mapUrl(service);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = label;
+        links.append(link);
+      });
+      $("#map-copy").textContent = `${wedding.ceremony.venue || ""}${wedding.ceremony.address ? ` · ${wedding.ceremony.address}` : ""}`;
+      $("#map-dialog").showModal();
+    }));
+
+    const lightbox = $("#lightbox");
+    const lightboxStage = $("#lightbox-stage");
+    const lightboxCount = $("#lightbox-count");
+    let activePhoto = 0;
+    const galleryPhotos = wedding.photos.gallery;
+
+    function showLightboxPhoto(index) {
+      activePhoto = (index + galleryPhotos.length) % galleryPhotos.length;
+      lightboxStage.replaceChildren();
+      if (galleryPhotos[activePhoto]) {
+        const image = document.createElement("img");
+        image.src = galleryPhotos[activePhoto];
+        image.alt = `웨딩 사진 ${activePhoto + 1}`;
+        lightboxStage.append(image);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "photo-placeholder";
+        placeholder.innerHTML = `<span><span class="placeholder-mark">${String(activePhoto + 1).padStart(2, "0")}</span><small>사진을 넣어주세요</small></span>`;
+        lightboxStage.append(placeholder);
+      }
+      lightboxCount.textContent = `${activePhoto + 1} / ${galleryPhotos.length}`;
+    }
+
+    $$("[data-gallery-index]").forEach((button) => button.addEventListener("click", () => {
+      showLightboxPhoto(Number(button.dataset.galleryIndex));
+      lightbox.showModal();
+    }));
+
+    $("#gallery-prev").addEventListener("click", () => $("#gallery-track").scrollBy({ left: -280, behavior: "smooth" }));
+    $("#gallery-next").addEventListener("click", () => $("#gallery-track").scrollBy({ left: 280, behavior: "smooth" }));
+    $("#lightbox-prev").addEventListener("click", () => showLightboxPhoto(activePhoto - 1));
+    $("#lightbox-next").addEventListener("click", () => showLightboxPhoto(activePhoto + 1));
+
+    $$("[data-open]").forEach((button) => button.addEventListener("click", () => {
+      if (button.dataset.open === "contact") $("#contact-dialog").showModal();
+    }));
+
+    $$("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+    $$("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    }));
+
+    $$("[data-scroll-to]").forEach((button) => button.addEventListener("click", () => {
+      document.getElementById(button.dataset.scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
+
+    $("#calendar-download").addEventListener("click", () => {
+      if (!validDate) {
+        openMessage("예식 날짜", "설정에서 예식 날짜와 시간을 입력해 주세요.");
+        return;
+      }
+      const stamp = (value) => value.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const end = new Date(date.getTime() + 90 * 60 * 1000);
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Wedding Invitation//KO",
+        "BEGIN:VEVENT",
+        `DTSTART:${stamp(date)}`,
+        `DTEND:${stamp(end)}`,
+        `SUMMARY:${groomName} ♥ ${brideName} 결혼식`,
+        `LOCATION:${[wedding.ceremony.venue, wedding.ceremony.address].filter(Boolean).join(" ")}`,
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const file = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(file);
+      link.download = "wedding.ics";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    $("#share-invitation").addEventListener("click", async () => {
+      const shareData = { title: document.title, text: `${groomName} ♥ ${brideName} 결혼식에 초대합니다.`, url: location.href };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (error) {
+          if (error.name !== "AbortError") showToast("초대장 공유를 완료하지 못했습니다.");
+        }
+        return;
+      }
+      await copyText(`${shareData.text}\n${shareData.url}`);
+    });
+
+    const revealElements = $$("[data-reveal]");
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach((element) => observer.observe(element));
+    } else {
+      revealElements.forEach((element) => element.classList.add("is-visible"));
+    }
+  </script>
+</body>
+</html>
