@@ -7,6 +7,9 @@
   <meta name="description" content="2027년 5월 29일 결혼합니다.">
   <meta property="og:title" content="5월 29일 결혼합니다">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/fonts/gowun-dodum.css">
   <title>5월 29일 결혼합니다</title>
   <style>
@@ -20,6 +23,7 @@
       --rose: #b9857d;
       --serif: "Gowun Dodum", sans-serif;
       --sans: "Gowun Dodum", sans-serif;
+      --script: "Great Vibes", "Segoe Script", cursive;
     }
 
     * { box-sizing: border-box; }
@@ -102,12 +106,12 @@
 
     .hero-script {
       margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(62px, 17vw, 94px);
-      font-style: italic;
+      font-family: var(--script);
+      font-size: clamp(96px, 28vw, 134px);
+      font-style: normal;
       font-weight: 400;
-      letter-spacing: -.08em;
-      line-height: .78;
+      letter-spacing: -.025em;
+      line-height: .8;
       text-shadow: 0 2px 18px #0002;
     }
 
@@ -134,6 +138,11 @@
     .hero.has-photo .hero-photo-hint,
     .banner.has-photo .banner-hint,
     .closing.has-photo .closing-hint { display: none; }
+    .hero.has-photo .hero-photo { animation: hero-photo-settle 2.8s cubic-bezier(.16, 1, .3, 1) both; }
+    @keyframes hero-photo-settle {
+      from { opacity: .65; transform: scale(1.055); }
+      to { opacity: 1; transform: scale(1); }
+    }
 
     .scroll-cue {
       display: inline-flex;
@@ -154,6 +163,12 @@
       height: 36px;
       background: #ffffffa6;
       content: "";
+      transform-origin: top;
+      animation: scroll-cue-line 1.8s ease-in-out infinite;
+    }
+    @keyframes scroll-cue-line {
+      0%, 100% { opacity: .4; transform: scaleY(.55); }
+      50% { opacity: 1; transform: scaleY(1); }
     }
 
     .photo-placeholder {
@@ -394,10 +409,10 @@
     .gallery-heading { padding: 0 30px; }
     .gallery-track {
       display: flex;
-      gap: 12px;
+      gap: 0;
       overflow-x: auto;
       margin: 29px 0 18px;
-      padding: 0 26px 8px;
+      padding: 0 0 8px;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
     }
@@ -406,13 +421,14 @@
 
     .photo-frame {
       position: relative;
-      flex: 0 0 76%;
-      aspect-ratio: 4 / 5;
+      flex: 0 0 100%;
+      height: clamp(480px, 78svh, 700px);
       overflow: hidden;
       border: 0;
       background: #e6e0d7;
       scroll-snap-align: center;
       text-align: center;
+      cursor: zoom-in;
     }
 
     .photo-frame img {
@@ -525,20 +541,48 @@
     .closing {
       position: relative;
       display: grid;
-      min-height: 520px;
-      place-items: center;
+      min-height: min(860px, 110svh);
+      place-items: end stretch;
       overflow: hidden;
       isolation: isolate;
       background: linear-gradient(145deg, #e7e1d8, #b8ac9d);
       color: #fff;
-      text-align: center;
+      text-align: left;
     }
 
-    .closing::after { background: linear-gradient(180deg, #29251d12, #29251d73); }
-    .closing-copy { align-self: end; padding: 40px 20px 56px; }
-    .closing-date { margin: 0 0 12px; font-family: var(--serif); font-size: 13px; letter-spacing: .17em; }
-    .closing-names { margin: 0; font-family: var(--serif); font-size: 24px; }
-    .closing-message { margin: 25px 0 0; font-size: 13px; letter-spacing: .08em; }
+    .closing::after {
+      background:
+        linear-gradient(90deg, #211e1a8c 0%, #211e1a35 64%, #211e1a08 100%),
+        linear-gradient(0deg, #211e1abf 0%, #211e1a26 48%, #211e1a08 100%);
+    }
+    .closing-copy {
+      align-self: end;
+      justify-self: stretch;
+      width: 100%;
+      padding: 48px 30px max(56px, calc(env(safe-area-inset-bottom) + 32px));
+    }
+    .closing-kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+      color: #f0dfc9;
+      font-size: 10px;
+      letter-spacing: .3em;
+    }
+    .closing-kicker::before { width: 30px; height: 1px; background: #f0dfc9b8; content: ""; }
+    .closing-date { margin: 0 0 10px; font-family: var(--serif); font-size: 12px; letter-spacing: .22em; }
+    .closing-names { margin: 0; font-family: var(--sans); font-size: clamp(25px, 7vw, 32px); letter-spacing: .05em; line-height: 1.5; text-shadow: 0 2px 15px #15120f5c; }
+    .closing-names span:nth-child(2) { padding: 0 3px; color: #f0d7be; font-size: .75em; }
+    .closing-message {
+      width: max-content;
+      margin: 22px 0 0 clamp(36px, 11vw, 52px);
+      padding-left: 12px;
+      border-left: 1px solid #ffffff8c;
+      font-size: 12px;
+      letter-spacing: .16em;
+      text-align: left;
+    }
     .ending-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; padding: 29px 20px; }
 
     .floating-actions {
@@ -615,15 +659,38 @@
 
     .contact-item span { font-size: 13px; }
     .contact-item a, .contact-item em { color: #80796f; font-size: 12px; font-style: normal; }
-    .lightbox-dialog { width: min(calc(100% - 20px), 650px); background: #171614; color: #fff; }
+    .lightbox-dialog {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      border: 0;
+      background: #090807;
+      color: #fff;
+      box-shadow: none;
+    }
     .map-image-dialog { width: min(calc(100% - 24px), 760px); background: #fff; }
     .map-image-content { padding: 45px 12px 12px; }
     .map-image-content img { width: 100%; height: auto; }
-    .lightbox-stage { position: relative; display: grid; min-height: 45vh; max-height: 78vh; place-items: center; }
-    .lightbox-stage img { max-width: 100%; max-height: 78vh; object-fit: contain; }
-    .lightbox-stage .photo-placeholder { position: relative; min-height: 45vh; color: #e6ded2; background: #37332e; }
+    .lightbox-stage { position: absolute; inset: 0; display: grid; min-height: 0; max-height: none; place-items: center; }
+    .lightbox-stage img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+    .lightbox-stage .photo-placeholder { position: absolute; inset: 0; display: grid; min-height: 0; color: #e6ded2; background: #171513; }
     .lightbox-stage .photo-placeholder .placeholder-mark { font-size: 34px; }
-    .lightbox-close { z-index: 2; color: #fff; }
+    .lightbox-close {
+      z-index: 2;
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
+      border: 1px solid #ffffff70;
+      border-radius: 50%;
+      background: #17161499;
+      color: #fff;
+    }
     .lightbox-nav {
       position: absolute;
       z-index: 2;
@@ -639,10 +706,24 @@
       font-size: 22px;
       transform: translateY(-50%);
     }
-    .lightbox-prev { left: 12px; }
-    .lightbox-next { right: 12px; }
+    .lightbox-prev {     left: max(12px, env(safe-area-inset-left)); }
+    .lightbox-next { right: max(12px, env(safe-area-inset-right)); }
     .lightbox-nav img { width: 20px; height: 20px; filter: invert(1); }
-    .lightbox-count { margin: 0; padding: 10px; color: #ddd6cc; font-size: 12px; text-align: center; }
+    .lightbox-count {
+      position: absolute;
+      z-index: 2;
+      bottom: max(15px, env(safe-area-inset-bottom));
+      left: 50%;
+      margin: 0;
+      padding: 7px 14px;
+      border: 1px solid #ffffff52;
+      border-radius: 999px;
+      background: #17161499;
+      color: #f4eee6;
+      font-size: 12px;
+      text-align: center;
+      transform: translateX(-50%);
+    }
     .toast {
       position: fixed;
       z-index: 10;
@@ -660,8 +741,41 @@
     }
     .toast.visible { opacity: 1; transform: translate(50%, 0); }
 
-    [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .75s ease, transform .75s ease; }
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .72s ease, transform .9s cubic-bezier(.22, 1, .36, 1);
+    }
     [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+    [data-reveal-item] {
+      opacity: 0;
+      translate: 0 22px;
+      filter: blur(2px);
+      transition:
+        opacity .78s ease var(--reveal-delay, 0ms),
+        translate .9s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+        filter .78s ease var(--reveal-delay, 0ms);
+    }
+    [data-reveal].is-visible [data-reveal-item] { opacity: 1; translate: 0 0; filter: blur(0); }
+    [data-reveal-item="media"] {
+      translate: 0 14px;
+      scale: 1.035;
+      filter: blur(5px);
+      transition:
+        opacity .85s ease var(--reveal-delay, 0ms),
+        translate 1s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+        scale 1.25s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms),
+        filter .85s ease var(--reveal-delay, 0ms);
+    }
+    [data-reveal].is-visible [data-reveal-item="media"] { translate: 0 0; scale: 1; filter: blur(0); }
+    [data-reveal] .calendar-grid span {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        opacity .45s ease var(--calendar-delay, 0ms),
+        transform .6s cubic-bezier(.22, 1, .36, 1) var(--calendar-delay, 0ms);
+    }
+    [data-reveal].is-visible .calendar-grid span { opacity: 1; transform: translateY(0); }
     .hero [data-reveal] { opacity: 1; transform: none; }
 
     @media (min-width: 700px) {
@@ -671,78 +785,89 @@
 
     @media (max-width: 380px) {
       .section { padding-right: 24px; padding-left: 24px; }
-      .photo-frame { flex-basis: 82%; }
+      .gallery-section { padding-right: 0; padding-left: 0; }
+      .gallery-heading { padding-right: 24px; padding-left: 24px; }
+      .photo-frame { flex-basis: 100%; }
       .floating-actions { right: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      [data-reveal] { opacity: 1; transform: none; }
+      [data-reveal], [data-reveal-item] {
+        opacity: 1 !important;
+        transform: none !important;
+        translate: none !important;
+        scale: 1 !important;
+        filter: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      [data-reveal] .calendar-grid span { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
   <main class="invitation">
-    <section class="hero" id="top" aria-label="결혼식 초대장 표지">
-      <img class="hero-photo" data-photo="cover" alt="">
+    <section class="hero" id="top" aria-label="결혼식 초대장 표지" data-reveal>
+      <img class="hero-photo" data-photo="cover" data-reveal-item="media" alt="">
       <span class="hero-photo-hint">사진을 넣어주세요</span>
-      <div class="hero-copy" data-reveal>
-        <p class="hero-date" data-value="shortDate">날짜를 입력해 주세요</p>
-        <h1 class="hero-script"><span>Getting</span><span>Married</span></h1>
-        <p class="hero-names"><span data-value="groomName">신랑 이름</span><span class="heart">♥</span><span data-value="brideName">신부 이름</span></p>
-        <button class="scroll-cue" type="button" data-scroll-to="invitation">SCROLL</button>
+      <div class="hero-copy">
+        <p class="hero-date" data-value="shortDate" data-reveal-item>날짜를 입력해 주세요</p>
+        <h1 class="hero-script"><span data-reveal-item>Getting</span><span data-reveal-item>Married</span></h1>
+        <p class="hero-names" data-reveal-item><span data-value="groomName">신랑 이름</span><span class="heart">♥</span><span data-value="brideName">신부 이름</span></p>
+        <button class="scroll-cue" type="button" data-scroll-to="invitation" data-reveal-item>SCROLL</button>
       </div>
     </section>
 
     <section class="section" id="invitation" data-reveal>
-      <p class="eyebrow">INVITATION</p>
-      <h2 class="section-title">소중한 분들을 초대합니다</h2>
-      <p class="intro-quote">서로의 계절이 되어<br>같은 길을 걸어가려 합니다.</p>
-      <p class="intro-message" data-value="message">저희 두 사람이 사랑으로 하나 되는 날,<br>따뜻한 마음으로 함께해 주시면 감사하겠습니다.</p>
+      <p class="eyebrow" data-reveal-item>INVITATION</p>
+      <h2 class="section-title" data-reveal-item>소중한 분들을 초대합니다</h2>
+      <p class="intro-quote" data-reveal-item>서로의 계절이 되어<br>같은 길을 걸어가려 합니다.</p>
+      <p class="intro-message" data-value="message" data-reveal-item>저희 두 사람이 사랑으로 하나 되는 날,<br>따뜻한 마음으로 함께해 주시면 감사하겠습니다.</p>
       <div class="family-block">
-        <p class="family-line"><span class="parents" data-value="groomParents">신랑 부모님 성함</span>의 아들 <strong data-value="groomName">신랑 이름</strong></p>
-        <p class="family-line"><span class="parents" data-value="brideParents">신부 부모님 성함</span>의 딸 <strong data-value="brideName">신부 이름</strong></p>
+        <p class="family-line" data-reveal-item><span class="parents" data-value="groomParents">신랑 부모님 성함</span>의 아들 <strong data-value="groomName">신랑 이름</strong></p>
+        <p class="family-line" data-reveal-item><span class="parents" data-value="brideParents">신부 부모님 성함</span>의 딸 <strong data-value="brideName">신부 이름</strong></p>
       </div>
-      <button class="pill-button contact-button" type="button" data-open="contact">연락하기 <span class="emoji-icon" aria-hidden="true">💌</span></button>
+      <button class="pill-button contact-button" type="button" data-open="contact" data-reveal-item>연락하기 <span class="emoji-icon" aria-hidden="true">💌</span></button>
     </section>
 
     <section class="section date-section" id="date" data-reveal>
-      <p class="eyebrow">OUR WEDDING DAY</p>
-      <h2 class="date-heading" data-value="dateHeading">예식 날짜</h2>
-      <p class="date-subheading" data-value="time">예식 시간을 입력해 주세요</p>
-      <div class="calendar" aria-label="결혼식 달력">
+      <p class="eyebrow" data-reveal-item>OUR WEDDING DAY</p>
+      <h2 class="date-heading" data-value="dateHeading" data-reveal-item>예식 날짜</h2>
+      <p class="date-subheading" data-value="time" data-reveal-item>예식 시간을 입력해 주세요</p>
+      <div class="calendar" aria-label="결혼식 달력" data-reveal-item>
         <p class="calendar-month" id="calendar-month">날짜를 입력해 주세요</p>
         <div class="calendar-grid" id="calendar-grid"></div>
       </div>
-      <div class="countdown" id="countdown" aria-live="polite"></div>
-      <p class="countdown-note" id="countdown-note">소중한 날을 기다리고 있습니다.</p>
+      <div class="countdown" id="countdown" aria-live="polite" data-reveal-item></div>
+      <p class="countdown-note" id="countdown-note" data-reveal-item>소중한 날을 기다리고 있습니다.</p>
     </section>
 
     <section class="section" id="location" data-reveal>
-      <p class="eyebrow">LOCATION</p>
-      <h2 class="section-title">오시는 길</h2>
-      <p class="location-address"><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span><span data-value="telephone">전화번호를 입력해 주세요</span></p>
-      <figure class="map-preview">
+      <p class="eyebrow" data-reveal-item>LOCATION</p>
+      <h2 class="section-title" data-reveal-item>오시는 길</h2>
+      <p class="location-address" data-reveal-item><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span><span data-value="telephone">전화번호를 입력해 주세요</span></p>
+      <figure class="map-preview" data-reveal-item="media">
         <a href="https://map.kakao.com/link/map/191889847" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 아르베웨딩 위치 보기">
           <img src="https://staticmap.kakao.com/staticmap/og?type=place&amp;srs=wgs84&amp;size=400x200&amp;service=placeweb&amp;m=127.03926020502057%2C37.50866363958842" alt="카카오맵에 표시된 아르베웨딩 위치" loading="lazy">
         </a>
       </figure>
-      <div class="button-row" aria-label="지도 앱에서 열기">
+      <div class="button-row" aria-label="지도 앱에서 열기" data-reveal-item>
         <button class="outline-button" type="button" data-map="kakao">지도 앱에서 열기</button>
         <button class="outline-button" type="button" id="show-map-image">약도 이미지 보기</button>
       </div>
       <ul class="transport">
-        <li><strong>지하철</strong><div class="route-list" id="subway-routes" aria-label="지하철 노선"></div></li>
-        <li><strong>버스</strong><div class="bus-stops" id="bus-routes" aria-label="버스 정류장별 노선"></div></li>
-        <li><strong>셔틀버스</strong><span data-value="shuttle">셔틀버스 정보를 입력해 주세요</span></li>
-        <li><strong>주차</strong><span data-value="parking">주차 정보를 입력해 주세요</span></li>
+        <li data-reveal-item><strong>지하철</strong><div class="route-list" id="subway-routes" aria-label="지하철 노선"></div></li>
+        <li data-reveal-item><strong>버스</strong><div class="bus-stops" id="bus-routes" aria-label="버스 정류장별 노선"></div></li>
+        <li data-reveal-item><strong>셔틀버스</strong><span data-value="shuttle">셔틀버스 정보를 입력해 주세요</span></li>
+        <li data-reveal-item><strong>주차</strong><span data-value="parking">주차 정보를 입력해 주세요</span></li>
       </ul>
     </section>
 
     <section class="section" id="information" data-reveal>
-      <p class="eyebrow">INFORMATION</p>
-      <h2 class="section-title">예식정보 및 안내사항</h2>
-      <div class="info-card">
+      <p class="eyebrow" data-reveal-item>INFORMATION</p>
+      <h2 class="section-title" data-reveal-item>예식정보 및 안내사항</h2>
+      <div class="info-card" data-reveal-item>
         <h3 data-value="noticeTitle">안내 문구</h3>
         <p data-value="notice">예식 관련 안내사항을 입력해 주세요.</p>
       </div>
@@ -750,74 +875,75 @@
 
     <section class="section gallery-section" id="gallery" data-reveal>
       <div class="gallery-heading">
-        <p class="eyebrow">GALLERY</p>
-        <h2 class="section-title">우리의 순간</h2>
+        <p class="eyebrow" data-reveal-item>GALLERY</p>
+        <h2 class="section-title" data-reveal-item>우리의 순간</h2>
       </div>
       <div class="gallery-track" id="gallery-track" aria-label="웨딩 사진 갤러리">
-        <button class="photo-frame" type="button" data-gallery-index="0" aria-label="첫 번째 사진 크게 보기">
+        <button class="photo-frame" type="button" data-gallery-index="0" data-reveal-item="media" aria-label="첫 번째 사진 크게 보기">
           <img data-gallery-photo="0" alt="웨딩 사진 1">
           <span class="photo-placeholder"><span><span class="placeholder-mark">01</span><small>사진을 넣어주세요</small></span></span>
         </button>
-        <button class="photo-frame" type="button" data-gallery-index="1" aria-label="두 번째 사진 크게 보기">
+        <button class="photo-frame" type="button" data-gallery-index="1" data-reveal-item="media" aria-label="두 번째 사진 크게 보기">
           <img data-gallery-photo="1" alt="웨딩 사진 2">
           <span class="photo-placeholder"><span><span class="placeholder-mark">02</span><small>사진을 넣어주세요</small></span></span>
         </button>
-        <button class="photo-frame" type="button" data-gallery-index="2" aria-label="세 번째 사진 크게 보기">
+        <button class="photo-frame" type="button" data-gallery-index="2" data-reveal-item="media" aria-label="세 번째 사진 크게 보기">
           <img data-gallery-photo="2" alt="웨딩 사진 3">
           <span class="photo-placeholder"><span><span class="placeholder-mark">03</span><small>사진을 넣어주세요</small></span></span>
         </button>
-        <button class="photo-frame" type="button" data-gallery-index="3" aria-label="네 번째 사진 크게 보기">
+        <button class="photo-frame" type="button" data-gallery-index="3" data-reveal-item="media" aria-label="네 번째 사진 크게 보기">
           <img data-gallery-photo="3" alt="웨딩 사진 4">
           <span class="photo-placeholder"><span><span class="placeholder-mark">04</span><small>사진을 넣어주세요</small></span></span>
         </button>
-        <button class="photo-frame" type="button" data-gallery-index="4" aria-label="다섯 번째 사진 크게 보기">
+        <button class="photo-frame" type="button" data-gallery-index="4" data-reveal-item="media" aria-label="다섯 번째 사진 크게 보기">
           <img data-gallery-photo="4" alt="웨딩 사진 5">
           <span class="photo-placeholder"><span><span class="placeholder-mark">05</span><small>사진을 넣어주세요</small></span></span>
         </button>
       </div>
-      <div class="gallery-controls">
+      <div class="gallery-controls" data-reveal-item>
         <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진"><img src="assets/arrow-left.svg" alt=""></button>
         <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진"><img src="assets/arrow-right.svg" alt=""></button>
       </div>
     </section>
 
     <section class="section account-section" id="account" data-reveal>
-      <p class="eyebrow">ACCOUNT</p>
-      <h2 class="section-title">마음 전하실 곳</h2>
-      <p class="intro-message">축하의 마음을 전하실 수 있도록<br>계좌 정보를 안내드립니다.</p>
-      <div class="account-tabs" role="tablist" aria-label="계좌 안내">
+      <p class="eyebrow" data-reveal-item>ACCOUNT</p>
+      <h2 class="section-title" data-reveal-item>마음 전하실 곳</h2>
+      <p class="intro-message" data-reveal-item>축하의 마음을 전하실 수 있도록<br>계좌 정보를 안내드립니다.</p>
+      <div class="account-tabs" role="tablist" aria-label="계좌 안내" data-reveal-item>
         <button class="account-tab" type="button" role="tab" id="groom-tab" aria-selected="true" aria-controls="account-list" data-account-tab="groom">신랑측</button>
         <button class="account-tab" type="button" role="tab" id="bride-tab" aria-selected="false" aria-controls="account-list" data-account-tab="bride">신부측</button>
       </div>
-      <div class="account-list" id="account-list" role="tabpanel" aria-labelledby="groom-tab"></div>
-      <p class="account-note">계좌번호를 누르면 복사할 수 있습니다.</p>
+      <div class="account-list" id="account-list" role="tabpanel" aria-labelledby="groom-tab" data-reveal-item></div>
+      <p class="account-note" data-reveal-item>계좌번호를 누르면 복사할 수 있습니다.</p>
     </section>
 
     <section class="banner" data-reveal>
-      <img class="banner-photo" data-photo="banner" alt="">
+      <img class="banner-photo" data-photo="banner" data-reveal-item="media" alt="">
       <span class="banner-hint">사진을 넣어주세요</span>
       <div class="banner-copy">
-        <p>JOIN US</p><p>AS</p><p>WE</p><p>BECOME ONE</p>
-        <p class="banner-date" data-value="shortDate">날짜를 입력해 주세요</p>
-        <p class="banner-time" data-value="weekdayTime">예식 시간을 입력해 주세요</p>
+        <p data-reveal-item>JOIN US</p><p data-reveal-item>AS</p><p data-reveal-item>WE</p><p data-reveal-item>BECOME ONE</p>
+        <p class="banner-date" data-value="shortDate" data-reveal-item>날짜를 입력해 주세요</p>
+        <p class="banner-time" data-value="weekdayTime" data-reveal-item>예식 시간을 입력해 주세요</p>
       </div>
     </section>
 
     <section class="closing" data-reveal>
-      <img class="closing-photo" data-photo="closing" alt="">
+      <img class="closing-photo" data-photo="closing" data-reveal-item="media" alt="">
       <span class="closing-hint">사진을 넣어주세요</span>
       <div class="closing-copy">
-        <p class="closing-date english-date" data-value="englishDate">WEDDING DAY</p>
-        <p class="closing-names"><span data-value="groomName">신랑 이름</span><span> / </span><span data-value="brideName">신부 이름</span></p>
-        <p class="closing-message" data-value="closingMessage">잘 살겠습니다.</p>
+        <p class="closing-kicker" data-reveal-item>OUR NEXT CHAPTER</p>
+        <p class="closing-date english-date" data-value="englishDate" data-reveal-item>WEDDING DAY</p>
+        <p class="closing-names" data-reveal-item><span data-value="groomName">신랑 이름</span><span> / </span><span data-value="brideName">신부 이름</span></p>
+        <p class="closing-message" data-value="closingMessage" data-reveal-item>잘 살겠습니다.</p>
       </div>
     </section>
 
-    <div class="ending-actions">
-      <button class="pill-button dark" type="button" id="share-invitation">초대장 공유하기</button>
-      <button class="outline-button" type="button" data-scroll-to="top">처음으로</button>
+    <div class="ending-actions" data-reveal>
+      <button class="pill-button dark" type="button" id="share-invitation" data-reveal-item>초대장 공유하기</button>
+      <button class="outline-button" type="button" data-scroll-to="top" data-reveal-item>처음으로</button>
     </div>
-    <footer class="site-footer">BE OUR WITNESS · AS WE START FOREVER</footer>
+    <footer class="site-footer" data-reveal><span data-reveal-item>BE OUR WITNESS · AS WE START FOREVER</span></footer>
   </main>
 
   <div class="floating-actions" aria-label="빠른 이동">
@@ -925,10 +1051,10 @@
       notice: "",
       closingMessage: "",
       photos: {
-        cover: "",
-        banner: "",
-        closing: "",
-        gallery: ["", "", "", "", ""]
+        cover: "photos/1.jpg",
+        banner: "photos/7.jpg",
+        closing: "photos/8.jpg",
+        gallery: ["photos/2.jpg", "photos/3.jpg", "photos/4.jpg", "photos/5.jpg", "photos/6.jpg"]
       }
     };
 
@@ -1215,6 +1341,7 @@
     function mapUrl(service) {
       const query = encodeURIComponent([wedding.ceremony.venue, wedding.ceremony.address].filter(Boolean).join(" "));
       if (!query) return "";
+      if (service === "naver") return "https://map.naver.com/p/entry/place/1681062430";
       if (service === "kakao") return "https://map.kakao.com/link/map/191889847";
       return `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
@@ -1229,6 +1356,7 @@
       const links = $("#map-links");
       links.replaceChildren();
       [
+        ["naver", "네이버지도"],
         ["kakao", "카카오맵"],
         ["google", "구글지도"]
       ].forEach(([service, label]) => {
@@ -1272,8 +1400,9 @@
       lightbox.showModal();
     }));
 
-    $("#gallery-prev").addEventListener("click", () => $("#gallery-track").scrollBy({ left: -280, behavior: "smooth" }));
-    $("#gallery-next").addEventListener("click", () => $("#gallery-track").scrollBy({ left: 280, behavior: "smooth" }));
+    const galleryTrack = $("#gallery-track");
+    $("#gallery-prev").addEventListener("click", () => galleryTrack.scrollBy({ left: -galleryTrack.clientWidth, behavior: "smooth" }));
+    $("#gallery-next").addEventListener("click", () => galleryTrack.scrollBy({ left: galleryTrack.clientWidth, behavior: "smooth" }));
     $("#lightbox-prev").addEventListener("click", () => showLightboxPhoto(activePhoto - 1));
     $("#lightbox-next").addEventListener("click", () => showLightboxPhoto(activePhoto + 1));
 
@@ -1304,14 +1433,24 @@
     });
 
     const revealElements = $$("[data-reveal]");
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealElements.forEach((element) => {
+      $$("[data-reveal-item]", element).forEach((item, index) => {
+        item.style.setProperty("--reveal-delay", `${Math.min(index, 8) * 70}ms`);
+      });
+    });
+    $$(".calendar-grid span").forEach((day, index) => {
+      day.style.setProperty("--calendar-delay", `${Math.min(index, 36) * 14}ms`);
+    });
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !prefersReducedMotion) {
       const observer = new IntersectionObserver((entries, currentObserver) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           entry.target.classList.add("is-visible");
           currentObserver.unobserve(entry.target);
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
       revealElements.forEach((element) => observer.observe(element));
     } else {
       revealElements.forEach((element) => element.classList.add("is-visible"));
