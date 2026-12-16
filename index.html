@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f2">
   <meta name="description" content="소중한 분들을 결혼식에 초대합니다.">
+  <link rel="stylesheet" href="assets/fonts/gowun-dodum.css">
   <title>우리의 결혼식에 초대합니다</title>
   <style>
     :root {
@@ -15,8 +16,8 @@
       --muted: #89847c;
       --line: #e7e2da;
       --rose: #b9857d;
-      --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-      --sans: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      --serif: "Gowun Dodum", sans-serif;
+      --sans: "Gowun Dodum", sans-serif;
     }
 
     * { box-sizing: border-box; }
@@ -254,6 +255,14 @@
     .pill-button:hover, .outline-button:hover { transform: translateY(-2px); }
     .pill-button.dark { border-color: var(--ink); background: var(--ink); color: #fff; }
     .contact-button { margin-top: 25px; }
+    .emoji-icon {
+      display: inline-grid;
+      min-width: 1.2em;
+      place-items: center;
+      font-family: var(--sans);
+      font-size: 1.05em;
+      line-height: 1;
+    }
 
     .date-section { padding-top: 78px; padding-bottom: 84px; background: #f6f3ed; }
 
@@ -347,18 +356,13 @@
       position: relative;
       z-index: 1;
       display: grid;
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       place-items: center;
-      border: 6px solid #ffffffa8;
-      border-radius: 50% 50% 50% 0;
-      background: var(--rose);
-      color: white;
-      box-shadow: 0 2px 8px #3a302325;
-      transform: rotate(-45deg);
+      font-size: 35px;
     }
 
-    .map-pin span { transform: rotate(45deg); }
+    .map-pin span { line-height: 1; }
     .map-caption {
       position: absolute;
       z-index: 1;
@@ -566,7 +570,7 @@
       background: #fffefaed;
       color: #514a42;
       box-shadow: 0 4px 18px #332b2019;
-      font-size: 18px;
+      font-size: 20px;
       backdrop-filter: blur(8px);
     }
 
@@ -704,7 +708,7 @@
         <p class="family-line"><span class="parents" data-value="groomParents">신랑 부모님 성함</span>의 아들 <strong data-value="groomName">신랑 이름</strong></p>
         <p class="family-line"><span class="parents" data-value="brideParents">신부 부모님 성함</span>의 딸 <strong data-value="brideName">신부 이름</strong></p>
       </div>
-      <button class="pill-button contact-button" type="button" data-open="contact">연락하기 <span aria-hidden="true">⌕</span></button>
+      <button class="pill-button contact-button" type="button" data-open="contact">연락하기 <span class="emoji-icon" aria-hidden="true">💌</span></button>
     </section>
 
     <section class="section date-section" id="date" data-reveal>
@@ -725,7 +729,7 @@
       <h2 class="section-title">오시는 길</h2>
       <p class="location-address"><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span><span data-value="telephone">전화번호를 입력해 주세요</span></p>
       <div class="map-illustration" aria-label="예식 장소 위치 안내">
-        <span class="map-pin" aria-hidden="true"><span>♥</span></span>
+        <span class="map-pin" aria-hidden="true"><span>📍</span></span>
         <span class="map-caption" data-value="venue">예식장 이름</span>
       </div>
       <div class="button-row" aria-label="지도 앱에서 열기">
@@ -776,8 +780,8 @@
         </button>
       </div>
       <div class="gallery-controls">
-        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진">‹</button>
-        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진">›</button>
+        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진"><span class="emoji-icon" aria-hidden="true">⬅️</span></button>
+        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진"><span class="emoji-icon" aria-hidden="true">➡️</span></button>
       </div>
     </section>
 
@@ -821,8 +825,8 @@
   </main>
 
   <div class="floating-actions" aria-label="빠른 이동">
-    <button type="button" data-scroll-to="location" aria-label="오시는 길로 이동">⌖</button>
-    <button type="button" data-scroll-to="account" aria-label="계좌 안내로 이동">♡</button>
+    <button type="button" data-scroll-to="location" aria-label="오시는 길로 이동"><span class="emoji-icon" aria-hidden="true">📍</span></button>
+    <button type="button" data-scroll-to="account" aria-label="계좌 안내로 이동"><span class="emoji-icon" aria-hidden="true">💝</span></button>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -849,8 +853,8 @@
   <dialog class="lightbox-dialog" id="lightbox" aria-label="웨딩 사진 크게 보기">
     <button class="dialog-close lightbox-close" type="button" data-close-dialog aria-label="닫기">×</button>
     <div class="lightbox-stage" id="lightbox-stage"></div>
-    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진">‹</button>
-    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진">›</button>
+    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진"><span class="emoji-icon" aria-hidden="true">⬅️</span></button>
+    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진"><span class="emoji-icon" aria-hidden="true">➡️</span></button>
     <p class="lightbox-count" id="lightbox-count"></p>
   </dialog>
 

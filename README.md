@@ -2,6 +2,8 @@
 
 별도의 빌드 도구 없이 `index.html`을 GitHub Pages에 올려 사용하는 정적 모바일 청첩장입니다. 개인 정보와 사진은 `index.html` 아래쪽의 `const wedding = { ... }` 설정에 입력하세요.
 
+본문 글꼴은 첨부된 원본에서 추출한 Gowun Dodum을 로컬에 포함해 사용하며, 사용 조건은 `assets/fonts/OFL.txt`에 있습니다. 버튼 아이콘은 별도 폰트/CDN 대신 이모지를 사용합니다.
+
 ## 정보와 사진 입력하기
 
 - 신랑·신부 이름, 부모님 성함(`parents`), 부모님 연락처(`parentPhones`), 본인 연락처(`phone`), 계좌 정보를 `groom`과 `bride`에 입력합니다.
