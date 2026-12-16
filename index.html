@@ -4,9 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f2">
-  <meta name="description" content="소중한 분들을 결혼식에 초대합니다.">
+  <meta name="description" content="2027년 5월 29일 결혼합니다.">
+  <meta property="og:title" content="5월 29일 결혼합니다">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/fonts/gowun-dodum.css">
-  <title>우리의 결혼식에 초대합니다</title>
+  <title>5월 29일 결혼합니다</title>
   <style>
     :root {
       color-scheme: light;
@@ -76,6 +78,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
     }
 
     .hero-copy {
@@ -326,53 +330,19 @@
     .location-address strong { display: block; margin-bottom: 3px; font-size: 16px; font-weight: 500; }
     .location-address span { display: block; color: var(--muted); font-size: 13px; }
 
-    .map-illustration {
-      position: relative;
-      display: grid;
-      height: 205px;
-      place-items: center;
+    .map-preview {
+      height: 220px;
       overflow: hidden;
       margin: 25px 0 20px;
       border: 1px solid #e7e3dc;
-      background:
-        linear-gradient(30deg, transparent 45%, #e9e3da 45.5%, #e9e3da 47%, transparent 47.5%),
-        linear-gradient(145deg, transparent 29%, #e4e9df 29.5%, #e4e9df 45%, transparent 45.5%),
-        linear-gradient(85deg, transparent 54%, #ece5dc 54.5%, #ece5dc 57%, transparent 57.5%),
-        #f0eee8;
+      background: #e8e5dd;
     }
 
-    .map-illustration::before, .map-illustration::after {
-      position: absolute;
-      width: 150%;
-      height: 1px;
-      background: #d7d0c4;
-      content: "";
-      transform: rotate(-24deg);
-    }
-
-    .map-illustration::after { transform: rotate(38deg); }
-
-    .map-pin {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      width: 48px;
-      height: 48px;
-      place-items: center;
-      font-size: 35px;
-    }
-
-    .map-pin span { line-height: 1; }
-    .map-caption {
-      position: absolute;
-      z-index: 1;
-      bottom: 28px;
-      padding: 4px 11px;
-      border-radius: 20px;
-      background: #fff;
-      color: #514a42;
-      font-size: 11px;
-      box-shadow: 0 2px 8px #3a302315;
+    .map-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
     }
 
     .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -434,6 +404,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+      mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
     }
 
     .photo-frame .photo-placeholder { background: linear-gradient(145deg, #ece7de, #d1c8bb 55%, #b6aa9c); }
@@ -448,7 +420,7 @@
       border-radius: 50%;
       background: transparent;
       color: #615a51;
-      font-size: 18px;
+      font-size: 22px;
     }
 
     .account-section { background: #f6f3ed; }
@@ -626,6 +598,9 @@
     .contact-item span { font-size: 13px; }
     .contact-item a, .contact-item em { color: #80796f; font-size: 12px; font-style: normal; }
     .lightbox-dialog { width: min(calc(100% - 20px), 650px); background: #171614; color: #fff; }
+    .map-image-dialog { width: min(calc(100% - 24px), 760px); background: #fff; }
+    .map-image-content { padding: 45px 12px 12px; }
+    .map-image-content img { width: 100%; height: auto; }
     .lightbox-stage { position: relative; display: grid; min-height: 45vh; max-height: 78vh; place-items: center; }
     .lightbox-stage img { max-width: 100%; max-height: 78vh; object-fit: contain; }
     .lightbox-stage .photo-placeholder { position: relative; min-height: 45vh; color: #e6ded2; background: #37332e; }
@@ -643,6 +618,7 @@
       border-radius: 50%;
       background: #17161499;
       color: white;
+      font-size: 22px;
       transform: translateY(-50%);
     }
     .lightbox-prev { left: 12px; }
@@ -721,25 +697,28 @@
       </div>
       <div class="countdown" id="countdown" aria-live="polite"></div>
       <p class="countdown-note" id="countdown-note">소중한 날을 기다리고 있습니다.</p>
-      <button class="outline-button" type="button" id="calendar-download" style="margin-top:22px">일정 저장하기</button>
     </section>
 
     <section class="section" id="location" data-reveal>
       <p class="eyebrow">LOCATION</p>
       <h2 class="section-title">오시는 길</h2>
       <p class="location-address"><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span><span data-value="telephone">전화번호를 입력해 주세요</span></p>
-      <div class="map-illustration" aria-label="예식 장소 위치 안내">
-        <span class="map-pin" aria-hidden="true"><span>📍</span></span>
-        <span class="map-caption" data-value="venue">예식장 이름</span>
-      </div>
+      <figure class="map-preview">
+        <img src="assets/arve.jpg" alt="아르베 웨딩홀 약도 미리보기">
+      </figure>
       <div class="button-row" aria-label="지도 앱에서 열기">
-        <button class="outline-button" type="button" data-map="naver">네이버지도</button>
+        <a class="outline-button" href="https://map.naver.com/p/entry/place/1681062430" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+        <button class="outline-button" type="button" id="show-map-image">약도 이미지 보기</button>
+      </div>
+      <div class="button-row" style="margin-top:8px" aria-label="다른 지도 앱에서 열기">
         <button class="outline-button" type="button" data-map="kakao">카카오맵</button>
         <button class="outline-button" type="button" data-map="google">구글지도</button>
       </div>
       <ul class="transport">
         <li><strong>지하철</strong><span data-value="subway">가까운 역과 출구 정보를 입력해 주세요</span></li>
-        <li><strong>버스 · 기타</strong><span data-value="transport">버스 및 주차 정보를 입력해 주세요</span></li>
+        <li><strong>버스</strong><span data-value="bus">버스 정보를 입력해 주세요</span></li>
+        <li><strong>셔틀버스</strong><span data-value="shuttle">셔틀버스 정보를 입력해 주세요</span></li>
+        <li><strong>주차</strong><span data-value="parking">주차 정보를 입력해 주세요</span></li>
       </ul>
     </section>
 
@@ -780,8 +759,8 @@
         </button>
       </div>
       <div class="gallery-controls">
-        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진"><span class="emoji-icon" aria-hidden="true">⬅️</span></button>
-        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진"><span class="emoji-icon" aria-hidden="true">➡️</span></button>
+        <button class="icon-button" type="button" id="gallery-prev" aria-label="이전 사진">←</button>
+        <button class="icon-button" type="button" id="gallery-next" aria-label="다음 사진">→</button>
       </div>
     </section>
 
@@ -850,11 +829,20 @@
     </div>
   </dialog>
 
+  <dialog class="map-image-dialog" id="map-image-dialog" aria-labelledby="map-image-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
+    <div class="map-image-content">
+      <p class="eyebrow">ARVE WEDDING</p>
+      <h2 class="dialog-title" id="map-image-title">아르베 약도</h2>
+      <img src="assets/arve.jpg" alt="아르베 웨딩홀 전체 약도와 교통 안내">
+    </div>
+  </dialog>
+
   <dialog class="lightbox-dialog" id="lightbox" aria-label="웨딩 사진 크게 보기">
     <button class="dialog-close lightbox-close" type="button" data-close-dialog aria-label="닫기">×</button>
     <div class="lightbox-stage" id="lightbox-stage"></div>
-    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진"><span class="emoji-icon" aria-hidden="true">⬅️</span></button>
-    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진"><span class="emoji-icon" aria-hidden="true">➡️</span></button>
+    <button class="lightbox-nav lightbox-prev" type="button" id="lightbox-prev" aria-label="이전 사진">←</button>
+    <button class="lightbox-nav lightbox-next" type="button" id="lightbox-next" aria-label="다음 사진">→</button>
     <p class="lightbox-count" id="lightbox-count"></p>
   </dialog>
 
@@ -876,23 +864,25 @@
         parents: ["", ""],
         parentPhones: ["", ""],
         phone: "",
-        accounts: [{ holder: "", bank: "", number: "" }]
+        accounts: [{ holder: "테스트", bank: "테스트은행", number: "0000" }]
       },
       bride: {
         name: "",
         parents: ["", ""],
         parentPhones: ["", ""],
         phone: "",
-        accounts: [{ holder: "", bank: "", number: "" }]
+        accounts: [{ holder: "테스트", bank: "테스트은행", number: "0000" }]
       },
       ceremony: {
-        date: "",
-        time: "",
-        venue: "",
-        address: "",
-        telephone: "",
-        subway: "",
-        transport: ""
+        date: "2027-05-29",
+        time: "16:30",
+        venue: "아르베",
+        address: "서울 강남구 봉은사로 302",
+        telephone: "02-564-7031",
+        subway: "수인분당선·9호선 선정릉역 4번 출구에서 354m\n9호선 언주역 5번 출구에서 도보 5분",
+        bus: "아크로힐스논현(구 경복아파트): 23-138, 23-273 / 지선 3412, 6411\n스포월드·라움아트센터(구 경복아파트): 23-271, 23-272 / 간선 141, 242",
+        shuttle: "선정릉역 1번 출구 50m 앞 승하차\n배차 간격 5~7분, 웨딩홀 입구 승하차",
+        parking: "외부 주차장에 먼저 주차 후 웨딩홀로 이동해 주세요.\n도보 약 5분 · 2시간 무료 주차\n1주차장: 서울 강남구 봉은사로 237-12\n2주차장: 서울 강남구 언주로 603 국민은행\n주차 혼잡이 예상되어 대중교통 이용을 권장합니다."
       },
       message: "",
       noticeTitle: "",
@@ -928,9 +918,7 @@
     const englishDate = formatDate(new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "short", year: "numeric" })).toUpperCase();
     const dateHeading = formatDate(new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "long" }));
 
-    document.title = groomName === "신랑 이름" && brideName === "신부 이름"
-      ? "우리의 결혼식에 초대합니다"
-      : `${groomName} ♥ ${brideName} 결혼합니다`;
+    document.title = "5월 29일 결혼합니다";
     setValue("groomName", groomName, "신랑 이름");
     setValue("brideName", brideName, "신부 이름");
     setValue("groomParents", wedding.groom.parents.filter(Boolean).join(" · "), "신랑 부모님 성함");
@@ -944,7 +932,9 @@
     setValue("address", wedding.ceremony.address, "주소를 입력해 주세요");
     setValue("telephone", wedding.ceremony.telephone, "전화번호를 입력해 주세요");
     setValue("subway", wedding.ceremony.subway, "가까운 역과 출구 정보를 입력해 주세요");
-    setValue("transport", wedding.ceremony.transport, "버스 및 주차 정보를 입력해 주세요");
+    setValue("bus", wedding.ceremony.bus, "버스 정보를 입력해 주세요");
+    setValue("shuttle", wedding.ceremony.shuttle, "셔틀버스 정보를 입력해 주세요");
+    setValue("parking", wedding.ceremony.parking, "주차 정보를 입력해 주세요");
     setValue("message", wedding.message, "저희 두 사람이 사랑으로 하나 되는 날,\n따뜻한 마음으로 함께해 주시면 감사하겠습니다.");
     setValue("noticeTitle", wedding.noticeTitle, "안내 문구");
     setValue("notice", wedding.notice, "예식 관련 안내사항을 입력해 주세요.");
@@ -1121,7 +1111,20 @@
         await navigator.clipboard.writeText(value);
         showToast("복사되었습니다.");
       } catch (error) {
-        window.prompt("아래 내용을 복사해 주세요.", value);
+        const fallback = document.createElement("textarea");
+        fallback.value = value;
+        fallback.setAttribute("readonly", "");
+        fallback.style.position = "fixed";
+        fallback.style.opacity = "0";
+        document.body.append(fallback);
+        fallback.select();
+        const copied = document.execCommand("copy");
+        fallback.remove();
+        if (copied) {
+          showToast("복사되었습니다.");
+          return;
+        }
+        window.prompt("복사할 내용을 선택해 복사해 주세요.", value);
       }
     }
 
@@ -1134,10 +1137,12 @@
     function mapUrl(service) {
       const query = encodeURIComponent([wedding.ceremony.venue, wedding.ceremony.address].filter(Boolean).join(" "));
       if (!query) return "";
-      if (service === "naver") return `https://map.naver.com/p/search/${query}`;
+      if (service === "naver") return "https://map.naver.com/p/entry/place/1681062430";
       if (service === "kakao") return `https://map.kakao.com/link/search/${query}`;
       return `https://www.google.com/maps/search/?api=1&query=${query}`;
     }
+
+    $("#show-map-image").addEventListener("click", () => $("#map-image-dialog").showModal());
 
     $$("[data-map]").forEach((button) => button.addEventListener("click", () => {
       if (!wedding.ceremony.address && !wedding.ceremony.venue) {
@@ -1208,33 +1213,6 @@
     $$("[data-scroll-to]").forEach((button) => button.addEventListener("click", () => {
       document.getElementById(button.dataset.scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }));
-
-    $("#calendar-download").addEventListener("click", () => {
-      if (!validDate) {
-        openMessage("예식 날짜", "설정에서 예식 날짜와 시간을 입력해 주세요.");
-        return;
-      }
-      const stamp = (value) => value.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      const end = new Date(date.getTime() + 90 * 60 * 1000);
-      const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//Wedding Invitation//KO",
-        "BEGIN:VEVENT",
-        `DTSTART:${stamp(date)}`,
-        `DTEND:${stamp(end)}`,
-        `SUMMARY:${groomName} ♥ ${brideName} 결혼식`,
-        `LOCATION:${[wedding.ceremony.venue, wedding.ceremony.address].filter(Boolean).join(" ")}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-      const file = new Blob([ics], { type: "text/calendar;charset=utf-8" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(file);
-      link.download = "wedding.ics";
-      link.click();
-      URL.revokeObjectURL(link.href);
-    });
 
     $("#share-invitation").addEventListener("click", async () => {
       const shareData = { title: document.title, text: `${groomName} ♥ ${brideName} 결혼식에 초대합니다.`, url: location.href };
