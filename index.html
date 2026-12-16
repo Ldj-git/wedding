@@ -270,16 +270,6 @@
 
     .pill-button:hover, .outline-button:hover { transform: translateY(-2px); }
     .pill-button.dark { border-color: var(--ink); background: var(--ink); color: #fff; }
-    .contact-button { margin-top: 25px; }
-    .emoji-icon {
-      display: inline-grid;
-      min-width: 1.2em;
-      place-items: center;
-      font-family: var(--sans);
-      font-size: 1.05em;
-      line-height: 1;
-    }
-
     .date-section { padding-top: 78px; padding-bottom: 84px; background: #f6f3ed; }
 
     .date-heading { margin: 0; font-family: var(--serif); font-size: 32px; font-weight: 400; }
@@ -428,6 +418,12 @@
       cursor: zoom-in;
     }
 
+    .photo-frame.photo--landscape {
+      height: auto;
+      align-self: center;
+      aspect-ratio: var(--photo-aspect-ratio);
+    }
+
     .photo-frame img {
       position: absolute;
       inset: 0;
@@ -517,6 +513,10 @@
       isolation: isolate;
       background: linear-gradient(140deg, #ded7ce, #a99b8b);
     }
+    .interlude-photo.photo--landscape {
+      min-height: 0;
+      aspect-ratio: var(--photo-aspect-ratio);
+    }
 
     .closing::after {
       position: absolute;
@@ -571,32 +571,7 @@
       letter-spacing: .16em;
       text-align: left;
     }
-    .photo--landscape { background: #171513; }
-    .photo--landscape > img { object-fit: contain; }
     .ending-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; padding: 29px 20px; }
-
-    .floating-actions {
-      position: fixed;
-      z-index: 5;
-      right: max(16px, calc((100vw - 425px) / 2 + 17px));
-      bottom: max(18px, env(safe-area-inset-bottom));
-      display: grid;
-      gap: 9px;
-    }
-
-    .floating-actions button {
-      display: grid;
-      width: 48px;
-      height: 48px;
-      place-items: center;
-      border: 1px solid #e7e1d8;
-      border-radius: 50%;
-      background: #fffefaed;
-      color: #514a42;
-      box-shadow: 0 4px 18px #332b2019;
-      font-size: 20px;
-      backdrop-filter: blur(8px);
-    }
 
     .site-footer {
       padding: 8px 20px 34px;
@@ -637,18 +612,6 @@
 
     .dialog-title { margin: 4px 0 8px; font-size: 18px; font-weight: 400; }
     .dialog-copy { margin: 0 0 21px; color: #827a71; font-size: 13px; }
-    .contact-list { display: grid; gap: 9px; }
-    .contact-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      text-align: left;
-    }
-
-    .contact-item span { font-size: 13px; }
-    .contact-item a, .contact-item em { color: #80796f; font-size: 12px; font-style: normal; }
     .lightbox-dialog {
       position: fixed;
       inset: 0;
@@ -671,6 +634,17 @@
     .lightbox-stage { position: absolute; inset: 0; display: grid; min-height: 0; max-height: none; place-items: center; }
     .lightbox-stage img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
     .lightbox-stage--landscape img { object-fit: contain; }
+    .lightbox-stage--landscape .lightbox-backdrop {
+      position: absolute;
+      z-index: 0;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      object-fit: cover;
+      filter: blur(24px);
+      opacity: .58;
+    }
+    .lightbox-stage--landscape img:not(.lightbox-backdrop) { position: relative; z-index: 1; }
     .lightbox-stage .photo-placeholder { position: absolute; inset: 0; display: grid; min-height: 0; color: #e6ded2; background: #171513; }
     .lightbox-stage .photo-placeholder .placeholder-mark { font-size: 34px; }
     .lightbox-close {
@@ -779,7 +753,6 @@
       .gallery-section { padding-right: 0; padding-left: 0; }
       .gallery-heading { padding-right: 24px; padding-left: 24px; }
       .photo-frame { flex-basis: 100%; }
-      .floating-actions { right: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -818,7 +791,6 @@
         <p class="family-line" data-reveal-item><span class="parents" data-value="groomParents">신랑 부모님 성함</span>의 아들 <strong data-value="groomName">신랑 이름</strong></p>
         <p class="family-line" data-reveal-item><span class="parents" data-value="brideParents">신부 부모님 성함</span>의 딸 <strong data-value="brideName">신부 이름</strong></p>
       </div>
-      <button class="pill-button contact-button" type="button" data-open="contact" data-reveal-item>연락하기 <span class="emoji-icon" aria-hidden="true">💌</span></button>
     </section>
 
     <section class="section date-section" id="date" data-reveal>
@@ -836,7 +808,7 @@
     <section class="section" id="location" data-reveal>
       <p class="eyebrow" data-reveal-item>LOCATION</p>
       <h2 class="section-title" data-reveal-item>오시는 길</h2>
-      <p class="location-address" data-reveal-item><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span><span data-value="telephone">전화번호를 입력해 주세요</span></p>
+      <p class="location-address" data-reveal-item><strong data-value="venue">예식장 이름</strong><span data-value="address">주소를 입력해 주세요</span></p>
       <figure class="map-preview" data-reveal-item="media">
         <a href="https://map.kakao.com/link/map/191889847" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 아르베웨딩 위치 보기">
           <img src="https://staticmap.kakao.com/staticmap/og?type=place&amp;srs=wgs84&amp;size=400x200&amp;service=placeweb&amp;m=127.03926020502057%2C37.50866363958842" alt="카카오맵에 표시된 아르베웨딩 위치" loading="lazy">
@@ -911,21 +883,7 @@
     <footer class="site-footer" data-reveal><span data-reveal-item>BE OUR WITNESS · AS WE START FOREVER</span></footer>
   </main>
 
-  <div class="floating-actions" aria-label="빠른 이동">
-    <button type="button" data-scroll-to="location" aria-label="오시는 길로 이동"><span class="emoji-icon" aria-hidden="true">📍</span></button>
-    <button type="button" data-scroll-to="account" aria-label="계좌 안내로 이동"><span class="emoji-icon" aria-hidden="true">💝</span></button>
-  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <dialog id="contact-dialog" aria-labelledby="contact-title">
-    <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
-    <div class="dialog-inner">
-      <p class="eyebrow">CONTACT</p>
-      <h2 class="dialog-title" id="contact-title">연락하기</h2>
-      <p class="dialog-copy">궁금하신 점은 편하게 연락해 주세요.</p>
-      <div class="contact-list" id="contact-list"></div>
-    </div>
-  </dialog>
 
   <dialog id="map-dialog" aria-labelledby="map-title">
     <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
@@ -970,15 +928,11 @@
       groom: {
         name: "",
         parents: ["", ""],
-        parentPhones: ["", ""],
-        phone: "",
         accounts: [{ holder: "테스트", bank: "테스트은행", number: "0000" }]
       },
       bride: {
         name: "",
         parents: ["", ""],
-        parentPhones: ["", ""],
-        phone: "",
         accounts: [{ holder: "테스트", bank: "테스트은행", number: "0000" }]
       },
       ceremony: {
@@ -986,7 +940,6 @@
         time: "16:30",
         venue: "아르베",
         address: "서울 강남구 봉은사로 302",
-        telephone: "02-564-7031",
         subway: [
           { name: "수인분당선", detail: "선정릉역 4번 출구에서 354m", color: "suin" },
           { name: "9호선", detail: "선정릉역 4번 출구에서 354m", color: "line-nine" },
@@ -1108,7 +1061,6 @@
     setValue("englishDate", englishDate, "WEDDING DAY");
     setValue("venue", wedding.ceremony.venue, "예식장 이름을 입력해 주세요");
     setValue("address", wedding.ceremony.address, "주소를 입력해 주세요");
-    setValue("telephone", wedding.ceremony.telephone, "전화번호를 입력해 주세요");
     renderTransit();
     setValue("shuttle", wedding.ceremony.shuttle, "셔틀버스 정보를 입력해 주세요");
     setValue("parking", wedding.ceremony.parking, "주차 정보를 입력해 주세요");
@@ -1122,7 +1074,10 @@
       const photoContainer = element.parentElement;
       const markPhotoLoaded = () => {
         photoContainer.classList.add("has-photo");
-        if (element.naturalWidth >= element.naturalHeight) photoContainer.classList.add("photo--landscape");
+        if (element.naturalWidth >= element.naturalHeight) {
+          photoContainer.classList.add("photo--landscape");
+          photoContainer.style.setProperty("--photo-aspect-ratio", `${element.naturalWidth} / ${element.naturalHeight}`);
+        }
       };
       element.addEventListener("load", markPhotoLoaded, { once: true });
       element.addEventListener("error", () => {
@@ -1276,34 +1231,6 @@
     renderAccounts("groom");
     $$(".account-tab").forEach((tab) => tab.addEventListener("click", () => renderAccounts(tab.dataset.accountTab)));
 
-    const contactList = $("#contact-list");
-    const contactEntries = [
-      { label: "신랑", person: wedding.groom },
-      { label: "신랑 아버지", person: { name: wedding.groom.parents[0], phone: wedding.groom.parentPhones[0] } },
-      { label: "신랑 어머니", person: { name: wedding.groom.parents[1], phone: wedding.groom.parentPhones[1] } },
-      { label: "신부", person: wedding.bride },
-      { label: "신부 아버지", person: { name: wedding.bride.parents[0], phone: wedding.bride.parentPhones[0] } },
-      { label: "신부 어머니", person: { name: wedding.bride.parents[1], phone: wedding.bride.parentPhones[1] } }
-    ];
-
-    contactEntries.forEach(({ label, person }) => {
-      const row = document.createElement("div");
-      row.className = "contact-item";
-      const name = document.createElement("span");
-      name.textContent = person.name || label;
-      if (person.phone) {
-        const call = document.createElement("a");
-        call.href = `tel:${person.phone.replace(/[^\d+]/g, "")}`;
-        call.textContent = person.phone;
-        row.append(name, call);
-      } else {
-        const empty = document.createElement("em");
-        empty.textContent = "연락처를 입력해 주세요";
-        row.append(name, empty);
-      }
-      contactList.append(row);
-    });
-
     function showToast(message) {
       const toast = $("#toast");
       toast.textContent = message;
@@ -1391,7 +1318,14 @@
         const image = document.createElement("img");
         image.alt = `웨딩 사진 ${activePhoto + 1}`;
         const markLandscape = () => {
-          if (image.naturalWidth >= image.naturalHeight) lightboxStage.classList.add("lightbox-stage--landscape");
+          if (image.naturalWidth >= image.naturalHeight && !lightboxStage.classList.contains("lightbox-stage--landscape")) {
+            const backdrop = image.cloneNode();
+            backdrop.className = "lightbox-backdrop";
+            backdrop.alt = "";
+            backdrop.setAttribute("aria-hidden", "true");
+            lightboxStage.prepend(backdrop);
+            lightboxStage.classList.add("lightbox-stage--landscape");
+          }
         };
         image.addEventListener("load", markLandscape, { once: true });
         image.src = galleryPhotos[activePhoto];
@@ -1416,10 +1350,6 @@
     $("#gallery-next").addEventListener("click", () => galleryTrack.scrollBy({ left: galleryTrack.clientWidth, behavior: "smooth" }));
     $("#lightbox-prev").addEventListener("click", () => showLightboxPhoto(activePhoto - 1));
     $("#lightbox-next").addEventListener("click", () => showLightboxPhoto(activePhoto + 1));
-
-    $$("[data-open]").forEach((button) => button.addEventListener("click", () => {
-      if (button.dataset.open === "contact") $("#contact-dialog").showModal();
-    }));
 
     $$("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
     $$("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => {
