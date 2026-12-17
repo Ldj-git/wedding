@@ -635,10 +635,11 @@
       color: #fff;
       box-shadow: none;
     }
+    .lightbox-dialog[data-fallback-open] { display: block; z-index: 1000; }
     .map-image-dialog { width: min(calc(100% - 24px), 760px); background: #fff; }
     .map-image-content { padding: 45px 12px 12px; }
     .map-image-content img { width: 100%; height: auto; }
-    .lightbox-stage { position: absolute; inset: 0; display: grid; min-height: 0; max-height: none; place-items: center; overscroll-behavior: contain; }
+    .lightbox-stage { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; max-height: none; place-items: center; overscroll-behavior: contain; }
     .lightbox-stage img { position: relative; z-index: 1; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
     .lightbox-stage .lightbox-backdrop {
       position: absolute;
@@ -1334,6 +1335,7 @@
     const lightbox = $("#lightbox");
     const lightboxStage = $("#lightbox-stage");
     const lightboxCount = $("#lightbox-count");
+    const supportsNativeLightbox = typeof lightbox.showModal === "function";
     let activePhoto = 0;
     let lockedScrollY = 0;
     let bodyScrollStyles = null;
@@ -1381,6 +1383,17 @@
       }, 0);
     }
 
+    function closeDialog(dialog) {
+      if (dialog === lightbox && !supportsNativeLightbox) {
+        dialog.removeAttribute("open");
+        dialog.removeAttribute("data-fallback-open");
+        dialog.removeAttribute("aria-modal");
+        unlockPageScroll();
+        return;
+      }
+      dialog.close();
+    }
+
     function preventPageScroll(event) {
       if (lightbox.open) event.preventDefault();
     }
@@ -1420,7 +1433,13 @@
       showLightboxPhoto(Number(button.dataset.galleryIndex));
       lightboxReturnFocus = button;
       lockPageScroll();
-      lightbox.showModal();
+      if (supportsNativeLightbox) {
+        lightbox.showModal();
+      } else {
+        lightbox.dataset.fallbackOpen = "";
+        lightbox.setAttribute("open", "");
+        lightbox.setAttribute("aria-modal", "true");
+      }
     }));
 
     const galleryTrack = $("#gallery-track");
@@ -1438,10 +1457,13 @@
     $("#lightbox-next").addEventListener("click", () => showLightboxPhoto(activePhoto + 1));
     lightbox.addEventListener("close", unlockPageScroll);
 
-    $$("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
+    $$("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => closeDialog(button.closest("dialog"))));
     $$("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
+      if (event.target === dialog) closeDialog(dialog);
     }));
+    document.addEventListener("keydown", (event) => {
+      if (!supportsNativeLightbox && lightbox.open && event.key === "Escape") closeDialog(lightbox);
+    });
 
     $$("[data-scroll-to]").forEach((button) => button.addEventListener("click", () => {
       document.getElementById(button.dataset.scrollTo)?.scrollIntoView({ behavior: "smooth", block: "start" });
