@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f6f2">
   <meta name="description" content="2027년 5월 29일 결혼합니다.">
-  <meta property="og:title" content="5월 29일 결혼합니다">
+  <meta property="og:title" content="결혼합니다">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ldj-git.github.io/wedding/">
   <meta property="og:image" content="https://ldj-git.github.io/wedding/photos/2.jpg">
@@ -105,7 +105,7 @@
     .hero-script {
       margin: 0;
       font-family: var(--script);
-      font-size: clamp(96px, 28vw, 134px);
+      font-size: clamp(48px, 14vw, 82px);
       font-style: normal;
       font-weight: 400;
       letter-spacing: -.025em;
@@ -113,13 +113,23 @@
       text-shadow: 0 2px 18px #0002;
     }
 
-    .hero-script span { display: block; }
-    .hero-script span + span { margin-top: 8px; }
+    .hero-script span { display: inline; }
+    .hero-script > span + span { margin-top: 0; }
 
     .hero-names {
       margin: 28px 0 0;
       font-size: 14px;
       letter-spacing: .14em;
+    }
+
+    .hero-event-details {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      margin: 12px 0 0;
+      color: #ffffffd9;
+      font-size: 11px;
+      letter-spacing: .12em;
     }
 
     .hero-names .heart { padding: 0 8px; color: #f5d2c8; }
@@ -628,10 +638,9 @@
     .map-image-dialog { width: min(calc(100% - 24px), 760px); background: #fff; }
     .map-image-content { padding: 45px 12px 12px; }
     .map-image-content img { width: 100%; height: auto; }
-    .lightbox-stage { position: absolute; inset: 0; display: grid; min-height: 0; max-height: none; place-items: center; }
-    .lightbox-stage img { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
-    .lightbox-stage--landscape img { object-fit: contain; }
-    .lightbox-stage--landscape .lightbox-backdrop {
+    .lightbox-stage { position: absolute; inset: 0; display: grid; min-height: 0; max-height: none; place-items: center; overscroll-behavior: contain; }
+    .lightbox-stage img { position: relative; z-index: 1; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
+    .lightbox-stage .lightbox-backdrop {
       position: absolute;
       z-index: 0;
       inset: -24px;
@@ -641,7 +650,6 @@
       filter: blur(24px);
       opacity: .58;
     }
-    .lightbox-stage--landscape img:not(.lightbox-backdrop) { position: relative; z-index: 1; }
     .lightbox-stage .photo-placeholder { position: absolute; inset: 0; display: grid; min-height: 0; color: #e6ded2; background: #171513; }
     .lightbox-stage .photo-placeholder .placeholder-mark { font-size: 34px; }
     .lightbox-close {
@@ -778,8 +786,9 @@
       <img class="hero-photo" data-photo="cover" data-reveal-item="media" alt="">
       <span class="hero-photo-hint">사진을 넣어주세요</span>
       <div class="hero-copy">
-        <h1 class="hero-script" data-reveal-item><span>Getting</span><span>Married</span></h1>
+        <h1 class="hero-script" aria-label="Getting Married" data-reveal-item><span>We're Getting Married</span></h1>
         <p class="hero-names" data-reveal-item><span data-value="groomName">신랑 이름</span><span class="heart">♥</span><span data-value="brideName">신부 이름</span></p>
+        <p class="hero-event-details" data-reveal-item><span data-value="heroDate">예식 날짜</span><span aria-hidden="true">·</span><span data-value="heroTime">예식 시간</span></p>
         <button class="scroll-cue" type="button" data-scroll-to="invitation" data-reveal-item>SCROLL</button>
       </div>
     </section>
@@ -1055,12 +1064,15 @@
     const titleDate = formatDate(new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric" }));
 
     document.title = `${titleDate ? `${titleDate} ` : ""}${groomName} ♥ ${brideName} 결혼합니다`;
+    $('meta[property="og:title"]').content = document.title;
     setValue("groomName", groomName, "신랑 이름");
     setValue("brideName", brideName, "신부 이름");
     setValue("groomParents", wedding.groom.parents.filter(Boolean).join(" · "), "신랑 부모님 성함");
     setValue("brideParents", wedding.bride.parents.filter(Boolean).join(" · "), "신부 부모님 성함");
     setValue("dateHeading", dateHeading, "예식 날짜를 입력해 주세요");
     const ceremonyTime = formatCeremonyTime(wedding.ceremony.time);
+    setValue("heroDate", titleDate, "예식 날짜");
+    setValue("heroTime", ceremonyTime, "예식 시간");
     setValue("time", ceremonyTime, "예식 시간을 입력해 주세요");
     setValue("englishDate", englishDate, "WEDDING DAY");
     setValue("venue", wedding.ceremony.venue, "예식장 이름을 입력해 주세요");
@@ -1323,28 +1335,78 @@
     const lightboxStage = $("#lightbox-stage");
     const lightboxCount = $("#lightbox-count");
     let activePhoto = 0;
+    let lockedScrollY = 0;
+    let bodyScrollStyles = null;
+    let lightboxReturnFocus = null;
+
+    function lockPageScroll() {
+      if (bodyScrollStyles) return;
+      lockedScrollY = window.scrollY;
+      bodyScrollStyles = {
+        rootOverflow: document.documentElement.style.overflow,
+        rootHeight: document.documentElement.style.height,
+        bodyPosition: document.body.style.position,
+        bodyTop: document.body.style.top,
+        bodyLeft: document.body.style.left,
+        bodyRight: document.body.style.right,
+        bodyWidth: document.body.style.width
+      };
+      document.documentElement.style.height = `${document.documentElement.scrollHeight}px`;
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.position = "fixed";
+      document.body.style.top = `-${lockedScrollY}px`;
+      document.body.style.left = "0";
+      document.body.style.right = "0";
+      document.body.style.width = "100%";
+    }
+
+    function unlockPageScroll() {
+      if (!bodyScrollStyles) return;
+      const restoreScrollY = lockedScrollY;
+      document.documentElement.style.overflow = bodyScrollStyles.rootOverflow;
+      document.documentElement.style.height = bodyScrollStyles.rootHeight;
+      document.body.style.position = bodyScrollStyles.bodyPosition;
+      document.body.style.top = bodyScrollStyles.bodyTop;
+      document.body.style.left = bodyScrollStyles.bodyLeft;
+      document.body.style.right = bodyScrollStyles.bodyRight;
+      document.body.style.width = bodyScrollStyles.bodyWidth;
+      bodyScrollStyles = null;
+      window.setTimeout(() => {
+        window.scrollTo(0, restoreScrollY);
+        if (lightboxReturnFocus && document.contains(lightboxReturnFocus)) {
+          lightboxReturnFocus.focus({ preventScroll: true });
+        }
+        window.requestAnimationFrame(() => window.scrollTo(0, restoreScrollY));
+        lightboxReturnFocus = null;
+      }, 0);
+    }
+
+    function preventPageScroll(event) {
+      if (lightbox.open) event.preventDefault();
+    }
+
+    window.addEventListener("wheel", preventPageScroll, { passive: false });
+    window.addEventListener("touchmove", preventPageScroll, { passive: false });
 
     function showLightboxPhoto(index) {
       activePhoto = (index + galleryPhotos.length) % galleryPhotos.length;
       lightboxStage.replaceChildren();
-      lightboxStage.classList.remove("lightbox-stage--landscape");
       if (galleryPhotos[activePhoto]) {
         const image = document.createElement("img");
         image.alt = `웨딩 사진 ${activePhoto + 1}`;
-        const markLandscape = () => {
-          if (image.naturalWidth >= image.naturalHeight && !lightboxStage.classList.contains("lightbox-stage--landscape")) {
+        const addBackdrop = () => {
+          if (!lightboxStage.querySelector(".lightbox-backdrop")) {
             const backdrop = image.cloneNode();
             backdrop.className = "lightbox-backdrop";
             backdrop.alt = "";
             backdrop.setAttribute("aria-hidden", "true");
             lightboxStage.prepend(backdrop);
-            lightboxStage.classList.add("lightbox-stage--landscape");
           }
         };
-        image.addEventListener("load", markLandscape, { once: true });
+        image.addEventListener("load", addBackdrop, { once: true });
         image.src = galleryPhotos[activePhoto];
         lightboxStage.append(image);
-        if (image.complete && image.naturalWidth > 0) markLandscape();
+        if (image.complete && image.naturalWidth > 0) addBackdrop();
       } else {
         const placeholder = document.createElement("div");
         placeholder.className = "photo-placeholder";
@@ -1356,6 +1418,8 @@
 
     $$("[data-gallery-index]").forEach((button) => button.addEventListener("click", () => {
       showLightboxPhoto(Number(button.dataset.galleryIndex));
+      lightboxReturnFocus = button;
+      lockPageScroll();
       lightbox.showModal();
     }));
 
@@ -1372,6 +1436,7 @@
     });
     $("#lightbox-prev").addEventListener("click", () => showLightboxPhoto(activePhoto - 1));
     $("#lightbox-next").addEventListener("click", () => showLightboxPhoto(activePhoto + 1));
+    lightbox.addEventListener("close", unlockPageScroll);
 
     $$("[data-close-dialog]").forEach((button) => button.addEventListener("click", () => button.closest("dialog").close()));
     $$("dialog").forEach((dialog) => dialog.addEventListener("click", (event) => {
@@ -1383,7 +1448,7 @@
     }));
 
     $("#share-invitation").addEventListener("click", async () => {
-      const shareData = { title: document.title, text: `${groomName} ♥ ${brideName} 결혼식에 초대합니다.`, url: location.href };
+      const shareData = { title: document.title, text: document.title, url: location.href };
       if (navigator.share) {
         try {
           await navigator.share(shareData);
