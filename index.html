@@ -364,6 +364,7 @@
 
     .button-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .button-row .outline-button { min-width: 94px; min-height: 40px; padding: 7px 13px; font-size: 12px; }
+    .map-link-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 300px); margin: 0 auto; }
 
     .transport {
       display: grid;
@@ -378,6 +379,7 @@
     .transport li { padding: 17px 5px; border-bottom: 1px solid var(--line); }
     .transport strong { display: block; margin-bottom: 5px; font-size: 13px; font-weight: 500; }
     .transport > li > span { display: block; color: #777168; font-size: 12px; line-height: 1.8; white-space: pre-line; }
+    .transport li > span > .parking-highlight { display: inline; margin: 0; color: #a45f57; font-weight: 700; }
     .route-list { display: grid; gap: 4px; }
     .route-line { display: flex; align-items: flex-start; gap: 8px; color: #777168; font-size: 12px; line-height: 1.75; }
     .route-line > span:last-child { white-space: normal; }
@@ -826,8 +828,7 @@
           <img src="https://staticmap.kakao.com/staticmap/og?type=place&amp;srs=wgs84&amp;size=400x200&amp;service=placeweb&amp;m=127.03926020502057%2C37.50866363958842" alt="카카오맵에 표시된 아르베웨딩 위치" loading="lazy">
         </a>
       </figure>
-      <div class="button-row" aria-label="지도 앱에서 열기" data-reveal-item>
-        <button class="outline-button" type="button" data-map="kakao">지도 앱에서 열기</button>
+      <div class="button-row map-link-row" id="map-links" aria-label="지도 앱에서 열기" data-reveal-item>
         <button class="outline-button" type="button" id="show-map-image">약도 이미지 보기</button>
       </div>
       <ul class="transport">
@@ -896,16 +897,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <dialog id="map-dialog" aria-labelledby="map-title">
-    <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
-    <div class="dialog-inner">
-      <p class="eyebrow">DIRECTIONS</p>
-      <h2 class="dialog-title" id="map-title">길 안내</h2>
-      <p class="dialog-copy" id="map-copy"></p>
-      <div class="button-row" id="map-links"></div>
-    </div>
-  </dialog>
-
   <dialog class="map-image-dialog" id="map-image-dialog" aria-labelledby="map-image-title">
     <button class="dialog-close" type="button" data-close-dialog aria-label="닫기">×</button>
     <div class="map-image-content">
@@ -973,7 +964,7 @@
           }
         ],
         shuttle: "선정릉역 1번 출구 50m 앞 승하차\n배차 간격 5~7분, 웨딩홀 입구 승하차",
-        parking: "외부 주차장에 먼저 주차 후 웨딩홀로 이동해 주세요.\n도보 약 5분 · 2시간 무료 주차\n1주차장: 서울 강남구 봉은사로 237-12\n2주차장: 서울 강남구 언주로 603 국민은행\n주차 혼잡이 예상되어 대중교통 이용을 권장합니다."
+        parking: "외부 주차장에 먼저 주차 후 웨딩홀로 이동해 주세요.\n도보 약 5분 · 2시간 무료 주차\n1주차장: 서울 강남구 봉은사로 237-12\n2주차장: 서울 강남구 언주로 603 국민은행\n※ 주차 혼잡이 예상되어 대중교통 이용을 권장합니다."
       },
       message: "",
       noticeTitle: "",
@@ -1012,6 +1003,19 @@
       $$(`[data-value="${key}"]`).forEach((element) => {
         element.textContent = value || fallback;
       });
+    }
+
+    function setParking(value, fallback) {
+      const element = $('[data-value="parking"]');
+      const text = value || fallback;
+      const lineBreak = text.indexOf("\n");
+      const highlight = document.createElement("strong");
+      highlight.className = "parking-highlight";
+      highlight.textContent = lineBreak === -1 ? text : text.slice(0, lineBreak);
+      element.replaceChildren(
+        highlight,
+        document.createTextNode(lineBreak === -1 ? "" : text.slice(lineBreak))
+      );
     }
 
     function formatCeremonyTime(value) {
@@ -1080,7 +1084,7 @@
     setValue("address", wedding.ceremony.address, "주소를 입력해 주세요");
     renderTransit();
     setValue("shuttle", wedding.ceremony.shuttle, "셔틀버스 정보를 입력해 주세요");
-    setValue("parking", wedding.ceremony.parking, "주차 정보를 입력해 주세요");
+    setParking(wedding.ceremony.parking, "주차 정보를 입력해 주세요");
     setValue("message", wedding.message, "저희 두 사람이 사랑으로 하나 되는 날,\n따뜻한 마음으로 함께해 주시면 감사하겠습니다.");
     setValue("noticeTitle", wedding.noticeTitle, "안내 문구");
     setValue("notice", wedding.notice, "예식 관련 안내사항을 입력해 주세요.");
@@ -1303,22 +1307,21 @@
       if (!query) return "";
       if (service === "naver") return "https://map.naver.com/p/entry/place/1681062430";
       if (service === "kakao") return "https://map.kakao.com/link/map/191889847";
-      return `https://www.google.com/maps/search/?api=1&query=${query}`;
+      if (service === "tmap") {
+        const destination = encodeURIComponent(wedding.ceremony.venue || wedding.ceremony.address);
+        return `tmap://route?goalx=127.03926&goaly=37.50866&goalname=${destination}`;
+      }
+      return "";
     }
 
     $("#show-map-image").addEventListener("click", () => $("#map-image-dialog").showModal());
 
-    $$("[data-map]").forEach((button) => button.addEventListener("click", () => {
-      if (!wedding.ceremony.address && !wedding.ceremony.venue) {
-        openMessage("장소 정보", "설정에서 예식장 이름이나 주소를 입력해 주세요.");
-        return;
-      }
+    if (wedding.ceremony.address || wedding.ceremony.venue) {
       const links = $("#map-links");
-      links.replaceChildren();
       [
         ["naver", "네이버지도"],
         ["kakao", "카카오맵"],
-        ["google", "구글지도"]
+        ["tmap", "티맵"]
       ].forEach(([service, label]) => {
         const link = document.createElement("a");
         link.className = "outline-button";
@@ -1328,9 +1331,8 @@
         link.textContent = label;
         links.append(link);
       });
-      $("#map-copy").textContent = `${wedding.ceremony.venue || ""}${wedding.ceremony.address ? ` · ${wedding.ceremony.address}` : ""}`;
-      $("#map-dialog").showModal();
-    }));
+      links.append($("#show-map-image"));
+    }
 
     const lightbox = $("#lightbox");
     const lightboxStage = $("#lightbox-stage");
